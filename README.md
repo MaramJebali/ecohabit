@@ -2,37 +2,7 @@
 
 Ever wondered how much energy your laptop wastes while you binge-watch videos or let Chrome run a million tabs? EcoHabit AI has your back! It’s a system metrics collector + AI advisor that tells you exactly how your PC behaves, how much energy it consumes, and gives tips to reduce waste — all in a fun, interactive dashboard.
 
----
 
-## 📂 Folder Structure
-
-ecoHabit/
-├─ collector/ # System metrics collector
-│ ├─ cpu_gpu.py # CPU, RAM, GPU usage and power draw
-│ ├─ battery.py # Battery stats and 24h history
-│ ├─ processes.py # Top CPU/memory processes
-│ ├─ screen.py # Screen brightness info
-│ ├─ temp_fan.py # CPU/GPU temps and fan speeds (requires OpenHardwareMonitor)
-│ ├─ network.py # Network usage stats
-│ └─ system_collector.py # Combines all metrics into a single JSON output
-│
-├── dashboard.py # Streamlit dashboard + Gradio AI chatbot
-│
-├─ api/ # FastAPI server for metrics & AI
-│ ├─ main.py # API endpoints: /metrics, /recommendations, /chat ,  Helper functions for metrics aggregation and AI calls
-│ 
-│
-├─ kb_vector_ready/ # Knowledge Base for AI / RAG
-│ ├─ combined_kb.json # Raw JSON from PDF parsing
-│ └─ ckb.json # Structured semantic chunks (ready for embeddings)
-│
-├─ requirements.txt # All Python dependencies
-├─ README.md # This file
-└─ logo.png # Project logo for dashboard
-
-yaml
-
----
 
 ## 🌿 What We Did — Step by Step
 

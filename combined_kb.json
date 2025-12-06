@@ -1,0 +1,2032 @@
+[
+  {
+    "id": "2007.07610v5_p1_s0",
+    "text": "1 \nGreen Algorithms: Quantifying the carbon \nfootprint of computation \nLoïc Lannelongue^1,4,7, Jason Grealey^2,3, Michael Inouye*1,2,4,5,6,7,8 \n1Cambridge Baker Systems Genomics Initiative, Department of Public Health and Primary Care, University of Cambridge, \nCambridge, UK \n2Cambridge Baker Systems Genomics Initiative, Baker Heart and Diabetes Institute, Melbourne, Victoria, Australia \n3Department of Mathematics and Statistics, La Trobe University, Melbourne, Australia \n4British Heart Foundati",
+    "source": "2007.07610v5.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p1_s1",
+    "text": "on Cardiovascular Epidemiology Unit, Department of Public Health and Primary Care, University of \nCambridge, Cambridge, UK \n5British Heart Foundation Centre of Research Excellence, University of Cambridge, Cambridge, UK \n6National Institute for Health Research Cambridge Biomedical Research Centre, University of Cambridge and Cambridge \nUniversity Hospitals, Cambridge, UK \n7Health Data Research UK Cambridge, Wellcome Genome Campus and University of Cambridge, Cambridge, UK \n8The Alan Turing Insti",
+    "source": "2007.07610v5.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p1_s2",
+    "text": "tute, London, UK \n \n^ Joint first authors \n* Correspondence: MI (mi336@medschl.cam.ac.uk; minouye@baker.edu.au) \nAbstract \nClimate change is profoundly affecting nearly all aspects of life on earth, including human societies, \neconomies and health. Various human activities are responsible for significant greenhouse gas \nemissions, including data centres and other sources of large-scale computation. Although many \nimportant scientific milestones have been achieved thanks to the development of hig",
+    "source": "2007.07610v5.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p1_s3",
+    "text": "h-performance \ncomputing, the resultant environmental impact has been underappreciated. In this paper, we present \na methodological framework to estimate the carbon footprint of any computational task in a \nstandardised and reliable way, based on the processing time, type of computing cores, memory \navailable and the efficiency and location of the computing facility. Metrics to interpret and \ncontextualise greenhouse gas emissions are defined, including the equivalent distance travelled by \ncar",
+    "source": "2007.07610v5.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p1_s4",
+    "text": "or plane as well as the number of tree-months necessary for carbon sequestration. We develop \na freely available online tool, Green Algorithms (www.green-algorithms.org), which enables a user \nto estimate and report the carbon footprint of their computation. The Green Algorithms tool easily \nintegrates with computational processes as it requires minimal information and does not interfere \nwith existing code, while also accounting for a broad range of CPUs, GPUs, cloud computing, local \nservers a",
+    "source": "2007.07610v5.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p1_s5",
+    "text": "nd desktop computers. Finally, by applying Green Algorithms, we quantify the greenhouse \ngas emissions of algorithms used for particle physics simulations, weather forecasts and natural \nlanguage processing. Taken together, this study develops a simple generalisable framework and \nfreely available tool to quantify the carbon footprint of nearly any computation. Combined with a \nseries of recommendations to minimise unnecessary CO2 emissions, we hope to raise awareness \nand facilitate greener com",
+    "source": "2007.07610v5.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p1_s6",
+    "text": "putation.",
+    "source": "2007.07610v5.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p2_s7",
+    "text": "2 \nIntroduction \nThe concentration of greenhouse gases in the atmosphere has a dramatic influence on climate \nchange with both global and locally focused consequences, such as rising sea levels, devastating \nwildfires in Australia, extreme typhoons in the Pacific, severe droughts across Africa, as well as \nrepercussions for human health.  \nWith 100 megatonnes of CO2 emissions per yeara, similar to American commercial aviation, the \ncontribution of data centres and high-performance computing faci",
+    "source": "2007.07610v5.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p2_s8",
+    "text": "lities to climate change is \nsubstantial. So far, rapidly increasing demand has been paralleled by increasingly energy-efficient \nfacilities, with overall electricity consumption of data centres somewhat stable. However, this stability \nis likely to end in the coming years, with a best-case scenario forecasting a three-fold increase in the \nenergy needs of the sector1,2. \nAdvances in computation, including those in hardware, software and algorithms, have enabled \nscientific research to progress",
+    "source": "2007.07610v5.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p2_s9",
+    "text": "at unprecedented rates. Weather forecasts have increased in \naccuracy to the point where 5-day forecasts are approximately as accurate as 1-day forecasts 40 \nyears ago3, physics algorithms have produced the first direct image of a black hole 55 million light-\nyears away4–6, the human genome has been mined to uncover thousands of genetic variants for \ndisease7, and machine learning permeates many aspects of society, including economic and social \ninteractions8–11. However, the costs associated wi",
+    "source": "2007.07610v5.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p2_s10",
+    "text": "th large-scale computation are not being fully \ncaptured.  \nPower consumption results in greenhouse gas (GHG) emissions and the environmental costs of \nperforming computations using data centres, personal computers, and the immense diversity of \narchitectures are unclear. While programmes in green computing (the study of environmentally \nresponsible information and communications technologies) have been developed over the past \ndecade, these mainly focus on energy-efficient hardware and cloud-re",
+    "source": "2007.07610v5.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p2_s11",
+    "text": "lated technologies12–14. \nWith widely recognised power-hungry and expensive training algorithms, deep learning has begun \nto address its carbon footprint. Machine learning (ML) models have grown exponentially in size over \nthe past few years15, with some algorithms training for thousands of core-hours, and the associated \nenergy consumption and cost have become a growing concern16. In natural language processing \n(NLP), Strubell et al.17 found that designing and training translation engines can",
+    "source": "2007.07610v5.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p2_s12",
+    "text": "emit between 0.6 \nand 280 tonnes of CO2. While not all NLP algorithms require frequent retraining, algorithms in other \nfields are run daily or weekly, multiplying their energy consumption.  \nPrevious studies have made advances in estimating GHG emissions of computation but have \nlimitations which preclude broad applicability. These limitations include the requirement that users \nself-monitor their power consumption17 and are restricted with respect to hardware (e.g. GPUs and/or \ncloud systems18",
+    "source": "2007.07610v5.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p2_s13",
+    "text": ",19), software (e.g. Python package integration19), or applications (e.g. machine \nlearning)17–19. To facilitate green computing and widespread user uptake, there is a clear, and \narguably urgent, need for both a general and easy-to-use methodology for estimating carbon \nemissions that can be applied to any computational task. \nIn this study, we present a simple and widely applicable method and a tool for estimating the carbon \nfootprint of computation. The method considers the different sources",
+    "source": "2007.07610v5.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p2_s14",
+    "text": "of energy usage, such as \n \na Supplementary Note 1",
+    "source": "2007.07610v5.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p3_s15",
+    "text": "3 \nprocessors and memory, overhead of computing facilities and geographic location, while balancing \naccuracy and practicality. The online calculator (www.green-algorithms.org) implements this \nmethodology and provides further context by interpreting carbon amounts using travel distances and \ncarbon sequestration. We demonstrate the applicability of the Green Algorithms method by \nestimating the carbon footprint of particle physics simulations, weather forecast models, and NLP \nalgorithms as wel",
+    "source": "2007.07610v5.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p3_s16",
+    "text": "l as the carbon effects of distributed computation using multiple CPUs. Finally, we \nmake recommendations on ways for scientists to reduce their GHG emissions as well as discuss the \nlimitations of our approach. \nMethods \nThe carbon footprint of an algorithm depends on two factors: the energy needed to run it and the \npollutants emitted when producing such energy. The former depends on the computing resources \nused (e.g. number of cores, running time, data centre efficiency) while the later, cal",
+    "source": "2007.07610v5.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p3_s17",
+    "text": "led carbon \nintensity, depends on the location and production methods used (e.g. nuclear, gas or coal).  \nThere are several competing definitions of “carbon footprint”, and in this project, we use the extended \ndefinition from Wright et al.20. The climate impact of an event is presented in terms of carbon dioxide \nequivalent (CO2eb) and summarises the global warming effect of the GHG emitted in the determined \ntimeframe, here running a set of computations. The GHGs considered are carbon dioxide",
+    "source": "2007.07610v5.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p3_s18",
+    "text": "(CO2), \nmethane (CH4) and nitrous oxide (N2O)21; these are the three most common GHGs of the “Kyoto \nbasket” defined in the Kyoto Protocol22 and represent 97.9% of global GHG emissions23. The \nconversion into CO2e is done using Global Warming Potential (GWP) factors from the \nIntergovernmental Panel on Climate Change (IPCC)21,24 based on a 100-year horizon (GWP100). \nWhen estimating these parameters, accuracy and feasibility must be balanced. This study focuses \non a methodology that can be easi",
+    "source": "2007.07610v5.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p3_s19",
+    "text": "ly and broadly adopted by the community and therefore, restricts \nthe scope of the environmental impact considered to GHGs emitted to power computing facilities for \na specific task. Moreover, the framework presented requires no extra computation, nor involves \ninvasive monitoring tools. \nEnergy consumption  \nWe model an algorithm’s energyc needs as a function of the running time, the number, type and \nprocess time of computing cores (CPU or GPU), the amount of memory mobilised and the power \ndr",
+    "source": "2007.07610v5.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p3_s20",
+    "text": "aw of these resources. The model further includes the efficiency of the data centred, i.e. how much \nextra power is necessary to run the facility (e.g. cooling and lighting). \nSimilar to previous works17,18, our estimate is based on the power draw from processors and memory, \nas well as the efficiency of the data centre. However, we refine the formula and add flexibility by \n \nb Sometimes also called CO2eq, CO2equivalent or CDE. \nc Power (in Watt, W) measures the instantaneous draw of a componen",
+    "source": "2007.07610v5.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p3_s21",
+    "text": "t. Energy (in kilowatt-hours, kWh) \nmeasures the power draw over time and is obtained by multiplying the power draw by the running time. \nd By data centre, we mean the facility hosting the cores and memory, which may not be a dedicated data \ncentre.",
+    "source": "2007.07610v5.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p4_s22",
+    "text": "4 \nincluding a unitary power draw (per core and per GB of memory) and the processor’s usage factor. \nWe express the energy consumption 𝐸 (in kilowatt-hours, kWh) as: \n \n𝐸= 𝑡× (𝑛! × 𝑃! × 𝑢! + 𝑛\" × 𝑃\") × 𝑃𝑈𝐸× 0.001 \n(1) \nwhere 𝑡 is the running time (hours), 𝑛! the number of cores and 𝑛\" the size of memory available \n(gigabytes). 𝑢! is the core usage factor (between 0 and 1). 𝑃! is the power draw of a computing core \nand 𝑃\" the power draw of the memory (Watt). 𝑃𝑈𝐸 is the efficiency coefficient of t",
+    "source": "2007.07610v5.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p4_s23",
+    "text": "he data centre. \nThe assumptions made regarding the different components are discussed below. It has been \npreviously shown that the power draw of the motherboard is negligible25.  \nPower draw of the computing core \nThe metric commonly used to report the power draw of a processor, either CPU or GPU, is its thermal \ndesign power (TDP, in Watt) and is provided by the manufacturer. TDP values frequently correspond \nto CPU specifications which include multiple cores, thus here TDP values are normali",
+    "source": "2007.07610v5.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p4_s24",
+    "text": "sed to per-\ncore. While TDP is not a direct measure of power consumption, rather the amount of heat a cooling \nsystem dissipates during regular use - it is commonly considered a reasonable approximation.  \nThe energy used by the processor is the power draw multiplied by processing time, scaled by the \nusage factor. However, processing time cannot be known a priori and, on some platforms, tracking \ncan be impractical at scale. Modelling exact processing time of past projects may also necessitate",
+    "source": "2007.07610v5.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p4_s25",
+    "text": "re-running jobs, which would generate unnecessary emissions. Therefore, when this processing time \nis unknown, we make the simplifying assumption that core usage is 100% of run time (𝑢! = 1 in (1)). \nPower draw from memory  \nMemory power draw is mainly due to background consumption with a negligible contribution from \nthe workload and database size26. Moreover, the power draw is mainly affected by the total memory \nallocated, not by the actual size of the database used, because the load is shar",
+    "source": "2007.07610v5.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p4_s26",
+    "text": "ed between all \nmemory slots which keeps every slot in a power-hungry active state. Therefore, the primary factor \ninfluencing power draw from memory is the quantity of memory mobilised, which simply requires an \nestimation of the power draw per gigabyte. Measured experimentally, this has been estimated to be \n0.3725 W/GB26,27.   \nFor example, requesting 29GB of memory draws 10.8 W, which is the same as one core of a popular \nCore-i5 CPU. Supplementary Figure 1 further compares the power draw of",
+    "source": "2007.07610v5.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p4_s27",
+    "text": "memory to a range of \npopular CPUs.  \nPower draw from storage \nThe power draw of storage equipment (HDD or SSD) varies significantly with workload28. However, \nin regular use, storage is typically solicited far less than memory and is mainly used as a more \npermanent record of the data, independently of the task at hand. In idle mode (i.e. not servicing a \nrequest but ready to begin the next one), non-optimised HDDs rarely consume more than 6W for \n1TB of storage and modern SSDs can draw as lit",
+    "source": "2007.07610v5.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p4_s28",
+    "text": "tle as 0.6W for 800GB of storage28. Under \nconservative assumptions, storage power draw would be 0.006 W/GB. As above, by comparison, \nthe power draw of memory (0.3725 W/GB) and a Core-i5 CPU (10.8W/core) are more than an order \nof magnitude greater. While the researcher overhead for approximating storage usage may not be",
+    "source": "2007.07610v5.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p5_s29",
+    "text": "5 \nsubstantial, it is unlikely to make a significant difference to overall power usage (and GHG emissions) \nestimation. Therefore, we do not consider the power consumption of storage in this work. \nEnergy efficiency \nData centre energy consumption includes additional factors, such as server cooling systems, power \ndelivery components and lighting. The efficiency of a given data centre can be measured by the \nPower Usage Effectiveness (PUE)29,30, defined as the ratio between the total power drawn",
+    "source": "2007.07610v5.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p5_s30",
+    "text": "by the \nfacility and the power used by IT equipment: \n \n𝑃𝑈𝐸=\n𝑃#$#%&\n𝑃!$\"'(#)\n \n(2) \nA data centre PUE of 1.0 represents an ideal situation where all power supplied to the building is \nutilised by computing equipment. The global average of data centres has been estimated as 1.67 in \n201931. While data centres with relatively inefficient PUE may not report it as such, some data centres \nand companies have invested significant resources to bring their PUEs as close to 1.0 as possible; \nfor example",
+    "source": "2007.07610v5.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p5_s31",
+    "text": ", Google has utilised machine learning to reduce its global yearly average PUE to \n1.1032,33.  \nCarbon intensity of energy production \nFor a given country and energy mix, the carbon footprint in CO2e represents the amount of CO2 with \nthe same global warming impact as the GHGs emitted, which simplifies the comparison between \ndifferent electricity production methods. The carbon footprint of producing 1 kWh of energy is called \nCarbon Intensity (CI) and varies significantly between locations due",
+    "source": "2007.07610v5.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p5_s32",
+    "text": "to the broad range of production \nmethods (Supplementary Figure 2), e.g. from 19 gCO2e/kWh in Switzerland (mainly powered by \nhydro) to 880 gCO2e/kWh in Australia (mainly powered by coal and gas)34,35. We use the 2020 carbon \nintensity values aggregated by Carbon Footprint35. These production factors take into account the \nGHG emissions at the power plants (power generation) as well as, when available, the footprint of \ndistributing energy to the data centre. \nEstimation of carbon footprint \nThe",
+    "source": "2007.07610v5.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p5_s33",
+    "text": "carbon footprint 𝐶 (in gCO2e) of producing a quantity of energy 𝐸 (in kWh) from sources with a \ncarbon intensity 𝐶𝐼 (in gCO2e/kWh) is then: \n \n𝐶 =  𝐸 × 𝐶𝐼 \n(3) \nBy putting together equations (1) and (3), we obtain the long-form equation of the carbon footprint \n𝐶: \n \n𝐶= 𝑡× (𝑛! × 𝑃! × 𝑢! + 𝑛\" × 𝑃\") × 𝑃𝑈𝐸× 𝐶𝐼× 0.001 \n(4) \nCO2e of driving and air travel \nWe contextualise gCO2e by estimating an equivalence in terms of distance travelled by car or by \npassenger aircraft. Previous studies have estima",
+    "source": "2007.07610v5.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p5_s34",
+    "text": "ted the emissions of the average passenger car in",
+    "source": "2007.07610v5.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p6_s35",
+    "text": "6 \nEurope as 175 gCO2e/km21,36 (251 gCO2e/km in the United States37). The emissions of flying on a \njet aircraft in economy class have been estimated between 139 and 244 gCO2e/km/person, \ndepending on the length of the flight21. We use three reference flights: Paris to London (50,000 \ngCO2e), New York to San Francisco (570,000 gCO2e) and New York to Melbourne (2,310,000 \ngCO2e)38.  \nCO2 sequestration by trees \nTrees play a major role in carbon sequestration and although not all GHGs emitted can",
+    "source": "2007.07610v5.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p6_s36",
+    "text": "be \nsequestered, CO2 represents 74.4% of these emissions39. To provide a metric of reversion for CO2e, \nwe compute the number of trees needed to sequester the equivalent of the emissions of a given \ncomputation. We define the metric tree-months, the number of months a mature tree needs to absorb \na given quantity of CO2. While the amount of CO2 sequestered by a tree per unit of time depends on \na number of factors, such as its species, size or environment, it has been estimated that a mature \ntr",
+    "source": "2007.07610v5.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p6_s37",
+    "text": "ee sequesters, on average, approximately 11 kg of CO2 per year40, giving the multiplier in tree-\nmonths a value close to 1kg of CO2 per month (0.92g). \nPragmatic scaling factor \nMany analyses are presented as a single run of a particular algorithm or software tool; however, \ncomputations are rarely performed only once. Algorithms are run multiple times, sometimes \nhundreds, systematically or manually, with different parameterisations. Statistical models may \ninclude any number of combinations of",
+    "source": "2007.07610v5.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p6_s38",
+    "text": "covariates, fitting procedures, etc. It is important to include \nthese repeats in the carbon footprint. To take into account the number of times a computation is \nperformed in practice, we define the pragmatic scaling factor (PSF), a scaling factor by which the \nestimated GHG emissions are multiplied.  \nThe value and causes of the PSF vary greatly between tasks. In machine learning, tuning the hyper-\nparameters of a model requires hundreds, if not thousands17, of runs, while other tools require",
+    "source": "2007.07610v5.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p6_s39",
+    "text": "less \ntuning and can sometimes be run a smaller number of times. As per published work or the user’s \nown experience, the PSF should be estimated for any specific task; however, in Green Algorithms \nwe provide for, and recommend that, each user estimate their own PSF.",
+    "source": "2007.07610v5.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p7_s40",
+    "text": "7 \n \nFigure 1: The Green Algorithms calculator (www.green-algorithms.org) \nResults \nWe developed a simple method which estimates the carbon footprint of an algorithm based on a \nnumber of factors, including the hardware requirements of the tool, the runtime and the location of \nthe data centre (Methods). Using a pragmatic scaling factor, we further augment our model by \nallowing for empirical estimates of repeated computations for a particular task, e.g. parameter tuning \nand trial-and-errors. T",
+    "source": "2007.07610v5.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p7_s41",
+    "text": "he resultant gCO2e is compared to the amount of carbon sequestered by trees \nand the emissions of common activities such as driving a car and air travel. We designed a freely \navailable online tool, Green Algorithms (www.green-algorithms.org; Figure 1), which implements our \napproach and allows users to evaluate their computations or estimate the carbon savings or costs \nof redeploying them on other architectures.",
+    "source": "2007.07610v5.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p8_s42",
+    "text": "8 \nWe apply this tool to a range of algorithms selected from a variety of scientific fields: physics (particle \nsimulations and DNA irradiation), atmospheric sciences (weather forecasting), and machine learning \n(natural language processing) (Figure 2). For each task, we curate published benchmarks and use \nwww.green-algorithms.org to estimate the GHG emissions (Methods). For parameters independent \nof the algorithm itself, we use average worldwide values, such as the worldwide average PUE of \n1",
+    "source": "2007.07610v5.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p8_s43",
+    "text": ".6731 and carbon intensity of 475 gCO2e/kWh41.  \n \n \nFigure 2: Carbon footprint (gCO2e) for a selection of algorithms, with and without their \nPragmatic Scaling Factor.  \nParticle physics simulations \nIn particle physics, complex simulations are used to model the passage of particles through matter. \nGeant442 is a popular toolkit based on Monte-Carlo methods with wide-ranging applications, such as \nthe simulation of detectors in the Large Hadron Collider and analysis of radiation burden on patie",
+    "source": "2007.07610v5.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p8_s44",
+    "text": "nts \nin clinical practice or external beam therapy43–45. Meylan et al.46 investigated the biological effects of \nionising radiations on DNA on an entire human genome (6.4´109 nucleotide pairs) using GEANT4-\nDNA, an extension of GEANT4.  \nTo quantify the DNA damage of radiation, they run experiments with photons of different energy, \nfrom 0.5 MeV to 20 MeV. Each experiment runs for three weeks to simulate 5,000 particles (protons) \nusing 24 processing threads and up to 10GB of memory. Using the G",
+    "source": "2007.07610v5.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p8_s45",
+    "text": "reen Algorithms tool, and \nassuming an average CPU power draw (such as the Xeon E5-2680, capable of running 24 threads \non 12 cores), and worldwide average values for PUE and carbon intensity, we estimated that a single \nexperiment emits 49,465 gCO2e. When taking into account a PSF of 11, corresponding to the 11 \ndifferent energy levels tested, the carbon footprint of such study is 544,115 gCO2e. Using estimates \nof car and air travel (Methods), 544,115 gCO2e is approximately equivalent to drivi",
+    "source": "2007.07610v5.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p8_s46",
+    "text": "ng 3,109 km (in",
+    "source": "2007.07610v5.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p9_s47",
+    "text": "9 \na European car) or flying economy from New York to San Francisco. In terms of carbon sequestration \n(Methods), it would take a mature tree 49 years to remove the CO2 equivalent to the GHG emissions \nof this study from the atmosphere (593 tree-months).  \nA common way to reduce the running time of algorithms is to distribute the computations over \nmultiple processing cores. If the benefit in terms of time is well documented for each task, as in 47, \nthe environmental impact is usually not taken",
+    "source": "2007.07610v5.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p9_s48",
+    "text": "into account. GEANT4 is a versatile toolbox; it contains \nan electromagnetic package simulating particle transport in matter and high energy physics detector \nresponse48. Schweitzer et al.47 use a standardised example, TestEm1249, to compare the \nperformances of different hardware configurations, from 1 to 60 cores (i.e. a full Xeon Phi CPU). \nWith the Green Algorithms tool, we estimated the carbon footprint of each configuration (Figure 3), \nwhich shows that increasing the number of cores up t",
+    "source": "2007.07610v5.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p9_s49",
+    "text": "o 15 improves both running time and GHG \nemissions. However, when multiplying the number of cores further by 4 (from 15 to 60), the running \ntime is only halved, resulting in a two-fold increase in emissions, from 238 to 481 gCO2e. Generally, \nif the reduction in running time is lower than the relative increase in the number of cores, distributing \nthe computations will worsen the carbon footprint. In particular, scientists should be mindful of \nmarginal improvements in running time which have d",
+    "source": "2007.07610v5.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p9_s50",
+    "text": "isproportionally large effects on GHG \nemissions, as demonstrated by the gap between 30 and 60 cores in Figure 3. For any parallelised \ncomputation, there is likely to be a specific optimal number of cores for minimal GHG emissions. \n \nFigure 3: Effect of parallelisation using multiple cores on run time and carbon footprint using \nTestEm12 GEANT4 simulation.  \nWeather forecasting \nWeather forecasts are based on sophisticated models simulating the dynamics between different \ncomponents of the ear",
+    "source": "2007.07610v5.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p9_s51",
+    "text": "th (such as the atmosphere and oceans). Operational models face stringent \ntime requirements to provide live predictions to the public, with a goal of running about 200-300 \nforecast days (FDs) in one (wall clock) day50. Neumann et al.50 present the performances of two",
+    "source": "2007.07610v5.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p10_s52",
+    "text": "10 \nmodels in use for current weather forecasts: (i) the Integrated Forecast System (IFS)51 used by the \nEuropean Centre for Medium-Range Weather Forecasts (ECMWF) for 10-day forecasts, and (ii) the \nICOsahedral Non-hydrostatic (ICON)52 designed by the German Weather Service (Deutscher \nWetterdienst, DWD) and whose predictions are used by more than 30 national weather services53.  \nThe configurations in daily use by the ECMWF include a supercomputer based in Reading, UK, \nwhich has a PUE of 1.45",
+    "source": "2007.07610v5.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p10_s53",
+    "text": "54, while ICON is run on the German Meteorological Computation Centre \n(DMRZ)55 based in Germany (PUE unknown). Neumann et al.50 ran their experiments on hardware \nsimilar to that equipped by both facilities, “Broadwell” CPU nodes (Intel E5-2695v4, 36 cores) and \nminimum 64GB memory per node. We utilise these parameters for our CO2e emission estimates. It \nis important to note that ICON and IFS each solve slightly different problems, and therefore are not \ndirectly comparable.  \nThe DWD uses ICO",
+    "source": "2007.07610v5.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p10_s54",
+    "text": "N with a horizontal resolution of 13kme and generates a forecast day in 8 \nminutes. Based on the experiments run by Neumann et al.50, this requires 575 Broadwell nodes \n(20,700 CPU cores). We estimate that generating one forecast day emits 12,848 gCO2e (14 tree-\nmonths). With a running time of 8min/FD, ICON can generate 180 forecast days in 24 hours. When \ntaking into account this pragmatic scaling factor of 180, we estimated that each day, the ICON \nweather forecasting algorithm releases approx",
+    "source": "2007.07610v5.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p10_s55",
+    "text": "imately 2,312,653 gCO2e, equivalent to driving 13,215 \nkm or flying from New York to San Francisco four times. In terms of carbon sequestration, the \nemissions of each day of ICON weather forecast are equivalent to 2,523 tree-months.  \nAt ECMWF, IFS makes 10-day operational weather forecasts with a resolution of 9km. To achieve \na similar threshold of 180 FDs/day, 128 Broadwell nodes are necessary (4,608 cores)50,56. Using the \nPUE of the UK ECMWF facility (1.45), we estimate the impact of produ",
+    "source": "2007.07610v5.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p10_s56",
+    "text": "cing one forecast day with \nIFS to be 1,660 gCO2e. Using a PSF of 180 for one day’s forecasts, we estimated emissions of \n298,915 gCO2e, equivalent to driving 1,708 km or three return flights between Paris and London. \nThese emissions are equivalent to 326 tree-months.  \nFurthermore, we modelled the planned scenario of the ECMWF transferring its supercomputing to \nBologna, Italy, in 202157. Compared to the data centre in Reading, the new data centre in Bologna \nis estimated to have a more effici",
+    "source": "2007.07610v5.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p10_s57",
+    "text": "ent PUE of 1.2758. Prima facie this move appears to save substantial \nGHG emissions; however, it is notable that the carbon intensity of Italy is 33% higher than the UK35. \nUnless the sources of electricity for the data centre in Bologna are different from the rest of Italy and \nin the absence of further optimisations, we estimated that the move would result in an 18% increase \nin GHG emissions from the ECMWF (from 298,915 to 350,063 gCO2e). \nNatural language processing \nIn natural language proc",
+    "source": "2007.07610v5.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p10_s58",
+    "text": "essing (NLP), the complexity and financial costs of model training are major \nissues16. This has motivated the development of language representations that can be trained once \nto model the complexity of natural language, and which could be used as input for more specialised \nalgorithms. The BERT (Bidirectional Encoder Representations from Transformers)59 algorithm is a \nfield leader which yields both high performance and flexibility: state-of-the-art algorithms for more \nspecific tasks are obta",
+    "source": "2007.07610v5.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p10_s59",
+    "text": "ined by fine-tuning a pre-trained BERT model, for example in scientific text \nanalysis60 or biomedical text mining61. Yet, while the BERT model is intended to avoid retraining, \n \ne The horizontal resolution represents the level of geographical detail achieved when modelling the different \nweather phenomenon.",
+    "source": "2007.07610v5.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p11_s60",
+    "text": "11 \nmany data scientists, perhaps understandably, continue to recreate or attempt to improve upon \nBERT, leading to redundant and ultimately inefficient computation as well as excess CO2e \nemissions. Even with optimised hardware (such as NVIDIA Volta GPUs), a BERT training run may \ntake three days or more62.  \nUsing these optimised parameters, Strubell et al.17 showed that a run time of 79 hours on 64 Tesla \nV100 GPUs was necessary to train BERT, with a usage factor of the GPUs of 62.7%. With th",
+    "source": "2007.07610v5.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p11_s61",
+    "text": "e \nGreens Algorithms calculator, we estimated that a BERT training run would emit 754,407 gCO2e \n(driving 4,311 km in a European car; 1.3 flights from New York to San Francisco; and 823 tree-\nmonths). When considering a conservative PSF of 100 for hyperparameters search, we obtain a \ncarbon footprint of 75,440,740 gCO2e. \nWhile BERT is a particularly widely utilised NLP tool, Google has also developed a chatbot algorithm, \nMeena, which was trained for 30 days on a TPU-v3 Pod containing 2,048 Ten",
+    "source": "2007.07610v5.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p11_s62",
+    "text": "sor Processing Unit \n(TPU) cores63. There is limited information on the power draw of TPU cores and memory; however, \nthe power supply of this pod has been estimated to be 288 kW64. Using a run time of 30 days, \nassuming full usage of the TPUs and ignoring memory power draw, the Greens Algorithms calculator \nestimated that Meena training emitted 164,488,320 gCO2e, which corresponds to 179,442 tree-\nmonths or 71 flights between New-York and Melbourne. \nDiscussion \nThe method and Green Algorithms",
+    "source": "2007.07610v5.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p11_s63",
+    "text": "tool presented here provides users with a practical way to \nestimate the carbon footprint of their computations. The method focuses on producing sensible \nestimates with small overheads for scientists wishing to measure the footprint of their work. \nConsequently, the online calculator is simple to use and generalisable to nearly any computational \ntask. We applied the Green Algorithms calculator to a variety of tasks, including particle physics \nsimulations, weather forecasting and natural langu",
+    "source": "2007.07610v5.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p11_s64",
+    "text": "age processing, to estimate their relative and \nongoing carbon emissions. Real-world changes to computational infrastructures, such as moving \ndata centres, was also quantifiable in terms of carbon footprint and was shown to be of substantive \nimportance, e.g. moving data centres may attain a more efficient PUE but a difference in carbon \nintensity may negate any efficiency gains, potentially making such a move detrimental to the \nenvironment. \nOur work substantially enhances and extends prior f",
+    "source": "2007.07610v5.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p11_s65",
+    "text": "rameworks for estimating the carbon footprint of \ncomputation. In particular, we have integrated and formalised previously unclear factors such as \nusage factor and unitary power draw (per-core or per-GB of memory). As a result, and as presented \nin the Methods, the carbon footprint of an algorithm can be broken down to a small number of key, \neasily quantifiable elements, such as number of cores, memory size and usage factor. This reduces \nthe burden on the user, who is not required to either m",
+    "source": "2007.07610v5.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p11_s66",
+    "text": "easure the power draw of hardware manually \nor use a limited range of cloud providers for their computations. This makes the method highly flexible \nin comparison to previous work. Besides drawing attention to the growing issue of GHG emissions \nof data centres, one of the benefits of presenting a detailed open methodology and tool is to provide \nusers with the information they need to reduce their carbon footprint. Perhaps the most important \nchallenge in green computing is to make the estimati",
+    "source": "2007.07610v5.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p11_s67",
+    "text": "on and reporting of GHG emissions a standard \npractice. This requires transparent and easy-to-use methodology, such as the Green Algorithms \ncalculator (www.green-algorithms.org) and open-source code and data presented here (see Code \navailability).",
+    "source": "2007.07610v5.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s68",
+    "text": "12 \nOur approach has a number of limitations. First, the carbon footprint estimated is restricted to GHGs \nemitted to power computers during a particular task. We do not perform a Life Cycle Assessment \n(LCA) and therefore, do not consider the full environmental and social impact of manufacturing, \nmaintaining and disposing of the hardware used, or the maintenance of the power plants. Including \nthese is impractical at scale and would greatly reduce who can use the method. Besides, the \nconversi",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s69",
+    "text": "on of the impact of various GHG into CO2e is commonly based on a 100-year timescale; \nhowever, this is now debated as it can misrepresent the impact of short-lived climate pollutants like \nmethane65 and new standards may be needed in the future. Second, the TDP may substantially \nunderestimate power draw in some situations. For example, when hyperthreading is used, the real \npower consumption can be double the indicated TDP66. The TDP value remains a sensible estimate \nof the base consumption of",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s70",
+    "text": "the processor in most situations, but users using hyperthreading should \nbe aware of the impact on power consumption. Third, while the power consumption from storage is \nusually minimal at the scale of one computation, if central storage is constantly queried by the \nalgorithm (e.g. to avoid overloading memory), this can be an important factor in power draw; \nhowever, there are resources which can be utilised if the algorithm is designed to be heavily storage \nreliant28. Moreover, at the scale",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s71",
+    "text": "of the data centre, storage represents a significant part of electricity \nusage28 and research projects relying on large databases should separately acknowledge the long-\nterm carbon footprint of storage.  Fourth, while some averaging is necessary, the energy mix of a \ncountry varies by the hour. For example, the carbon intensity of South Australia, which relies on wind \nand gas to produce electricity67, can vary between 112 and 592 gCO2e/kWh within one day, \ndepending on the quantity of coal-pr",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s72",
+    "text": "oduced electricity imported from the neighbouring state of \nVictoria34. Although most regions are relatively stable, these outliers may require a finer estimation. \nOur online calculator uses averaged values sourced from government reports35. Fifth, the PUE has \nsome limitations as a measure of data centres energy usage68,69, due to inconsistencies in ways to \ncalculate it. For example, reporting of PUE is highly variable from yearly averages to best-case \nscenarios, e.g. in winter when minimal",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s73",
+    "text": "cooling is required (as demonstrated by Google’s quarterly \nresults32). Whether to include infrastructure components such as security or on-site power generation \nis also source of discrepancies between data centres30. Although some companies present well-\njustified results, many PUEs have no or insufficient justification. Furthermore, PUE is not defined \nwhen computations are run on a laptop or desktop computer. As the device is used for multiple tasks \nsimultaneously, it is impossible to estim",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s74",
+    "text": "ate the power overhead due to the algorithm. In the \ncalculator, we use a PUE of 1 because of the lack of information, but we caution this should not be \ninterpreted as a sign of efficiency. Even though discrepancies will remain, the widespread adoption \nof an accurate, transparent and certified estimation of PUE, such as the ISO/IEC standard70, would \nbe a substantial step for the computing community. Sixth, the carbon emissions in the Results are \nbased on manual curation of the literature. Wh",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s75",
+    "text": "en parameters such as usage factor or PUE were not \nspecified, we made some assumptions (100% core usage, or using average PUE) that can explain \ndifferences between our estimates and the real emissions. For best results, authors should estimate \nand publish their emissions. \nThere are various, realistic actions one can take to reduce the carbon footprint of their computation. \nActing on the various parameters in Green Algorithms (see Methods), is a clear and easy way \napproach. Below, we descri",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s76",
+    "text": "be a selection of practical changes one can make: \nAlgorithm optimisation: Increasing the efficiency of an algorithm can have myriad benefits, even \napart from reducing its carbon footprint. Therefore, we highly recommend this and foresee algorithm \noptimisation as one of the most productive, easily recognisable core activities of green computing. \nWhile speed is an obvious efficiency gain, part of algorithm optimisation also includes memory \nminimisation. The power draw from memory mainly depen",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p12_s77",
+    "text": "ds on the memory requested, not the \nactual memory used26, and the memory requested is often the peak memory needed for one step of",
+    "source": "2007.07610v5.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s78",
+    "text": "13 \nthe algorithm (typically a merge or aggregation). By optimising these steps, one can easily reduce \nenergy consumption. \nReduce the Pragmatic Scaling Factor: Limiting the number of times an algorithm runs, especially \nthose that are power hungry, is perhaps the easiest way to reduce carbon footprint. Relatedly, best \npractices to limit PSF (as well as financial cost) include limiting parameter fine-tuning to the minimum \nnecessary and building a small-scale example for debugging.  \nChoice of",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s79",
+    "text": "data centre: Carbon footprint is directly proportional to data centre efficiency and the \ncarbon intensity of the location. The latter is perhaps the parameter which most affects total carbon \nfootprint because of inter-country variation, from under 20 gCO2e/kWh in Norway and Switzerland \nto over 800 gCO2e/kWh in Australia, South Africa and some US states. To rigorously assess the \nimpact of punctually relocating computations, the marginal carbon intensity, rather than the average \none, should",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s80",
+    "text": "be used71. The marginal value depends on which power plant would be solicited to meet \nthe unexpected increased demand. Although it would ideally be used, it varies by the hour and is \noften not practical to estimate accurately at scale. When the marginal carbon intensity is unknown, \nthe average one (presented in Methods and Supplementary Figure 2) can be used by scientists \nas a practical lower bound estimate to assess the benefit of moving computations. Indeed, due to \nthe low operating cost",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s81",
+    "text": "of renewable technologies, the marginal power plants (which are the last one \nsolicited) are generally high-carbon technologies such as fuel or gas71 which leads the marginal CI \nto be higher than the average CI. Besides, if the move is permanent, by relocating an HPC facility or \nusing cloud computing for example, then the energy needs are incorporated into utility planning and \nthe average carbon intensity is the appropriate metric to use. Data centre efficiency (PUE) varies \nwidely between fa",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s82",
+    "text": "cilities but, in general, large data centres optimise cooling and power supply, \nreducing the energy overhead and make them more efficient than personal servers. Notably, a 2016 \nreport estimated that if 80% of small US data centres were aggregated into hyperscale facilities, \nenergy usage would reduce by 25%72. For users to make informed choices, data centres should \nreport their PUE and other energy metrics. While large providers like Google or Microsoft widely \nadvertise their servers’ effici",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s83",
+    "text": "ency32,73, smaller structures often do not. \nOffsetting GHG emissions: Carbon offsetting is a flexible way to compensate for carbon footprint. \nAn institution or a user themself can directly support reductions in CO2 or other greenhouse gases, \ne.g. fuel-efficient stoves in developing countries, reducing deforestation or hydroelectric or wind-\nbased power plants74,75. The pros and cons of carbon offsetting are still debated due to the variety \nof mechanisms and intricate international legislatio",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s84",
+    "text": "ns and competing standards. Therefore, we only \npresent here an overview and point interested scientists at some resources. Multiple international \nstandards regulate the purchase of carbon credits and ensure the efficiency of the projects \nsupported76. Most of the well-established standards are managed by non-profits and abide by the \nmechanisms set in place by the Kyoto protocol (in particular Certified Emission Reduction)77 and the \nPAS 2060 Carbon Neutrality standard from the British Standar",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s85",
+    "text": "ds Institution78. Although the primary \naim is carbon offsetting, projects are often also selected in line with the United Nations’ Agenda 30 \nfor Sustainable Development79, a broader action plan addressing inequalities, food security and \npeace. Amongst the most popular standards are the Gold Standard (founded by WWF and other \nNGOs)80, Verra (formerly Verified Carbon Standard)81 and the American Carbon Registry (a private \nvoluntary greenhouse gas registry)82. In addition to direct engagement",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p13_s86",
+    "text": "with these standards, \nplatforms like Carbon Footprint74 select certified projects and facilitate the purchase of credits.",
+    "source": "2007.07610v5.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p14_s87",
+    "text": "14 \nConclusions \nThe framework presented here is generalisable to nearly any computation and may be used as a \nfoundation for other aspects of green computing. The carbon footprint of computation is substantial \nand may be affecting the climate. We therefore hope that this new tool and metrics raise awareness \nof these issues as well as facilitate pragmatic solutions which may help to mitigate the environmental \nconsequences of modern computation. Overall, with the right tools and practices, we",
+    "source": "2007.07610v5.pdf",
+    "page": 14,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p14_s88",
+    "text": "believe HPC \nand cloud computing can be immensely positive forces for both improving the human condition and \nsaving the environment.",
+    "source": "2007.07610v5.pdf",
+    "page": 14,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p15_s89",
+    "text": "15 \nData availability \nAll data used for the calculator is available on GitHub:  \nhttps://github.com/GreenAlgorithms/green-algorithms-tool/tree/master/data.  \nCode availability \nAll code supporting the calculator is available on GitHub:  \nhttps://github.com/GreenAlgorithms/green-algorithms-tool  \nReferences \n1. Jones, N. How to stop data centres from gobbling up the world’s electricity. Nature 561, 163–\n166 (2018). \n2. Andrae, A. & Edler, T. On Global Electricity Usage of Communication Technolog",
+    "source": "2007.07610v5.pdf",
+    "page": 15,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p15_s90",
+    "text": "y: Trends to \n2030. Challenges 6, 117–157 (2015). \n3. Alley, R. B., Emanuel, K. A. & Zhang, F. Advances in weather prediction. Science 363, 342–344 \n(2019). \n4. Collaboration, T. E. H. T. et al. First M87 Event Horizon Telescope Results. I. The Shadow of \nthe Supermassive Black Hole. Astrophys. J. Lett. 875, L1 (2019). \n5. Collaboration, T. E. H. T. et al. First M87 Event Horizon Telescope Results. III. Data Processing \nand Calibration. Astrophys. J. Lett. 875, L3 (2019). \n6. Collaboration, T. E",
+    "source": "2007.07610v5.pdf",
+    "page": 15,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p15_s91",
+    "text": ". H. T. et al. First M87 Event Horizon Telescope Results. IV. Imaging the \nCentral Supermassive Black Hole. Astrophys. J. Lett. 875, L4 (2019). \n7. Buniello, A. et al. The NHGRI-EBI GWAS Catalog of published genome-wide association \nstudies, targeted arrays and summary statistics 2019. Nucleic Acids Res. 47, D1005–D1012 \n(2019). \n8. Ben-Israel, D. et al. The impact of machine learning on patient care: A systematic review. Artif. \nIntell. Med. 103, 101785 (2020). \n9. Dimiduk, D. M., Holm, E. A. &",
+    "source": "2007.07610v5.pdf",
+    "page": 15,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p15_s92",
+    "text": "Niezgoda, S. R. Perspectives on the Impact of Machine Learning, \nDeep Learning, and Artificial Intelligence on Materials, Processes, and Structures Engineering. \nIntegrating Mater. Manuf. Innov. 7, 157–172 (2018). \n10. Choy, G. et al. Current Applications and Future Impact of Machine Learning in Radiology. \nRadiology 288, 318–328 (2018). \n11. Athey, S. The Impact of Machine Learning on Economics. Econ. Artif. Intell. Agenda 507–547 \n(2018). \n12. Towards Green ICT Strategies: Assessing Policies",
+    "source": "2007.07610v5.pdf",
+    "page": 15,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p15_s93",
+    "text": "and Programmes on ICT and the \nEnvironment. vol. 155 https://www.oecd-ilibrary.org/science-and-technology/towards-green-ict-\nstrategies_222431651031 (2009). \n13. Sarkar, S. & Misra, S. Theoretical modelling of fog computing: a green computing paradigm to \nsupport IoT applications. IET Netw. 5, 23–29 (2016).",
+    "source": "2007.07610v5.pdf",
+    "page": 15,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p16_s94",
+    "text": "16 \n14. Gai, K., Qiu, M., Zhao, H., Tao, L. & Zong, Z. Dynamic energy-aware cloudlet-based mobile \ncloud computing model for green computing. J. Netw. Comput. Appl. 59, 46–54 (2016). \n15. Goodfellow, I., Bengio, Y. & Courville, A. Deep Learning. (MIT Press, 2016). \n16. Schwartz, R., Dodge, J., Smith, N. A. & Etzioni, O. Green AI. ArXiv190710597 Cs Stat (2019). \n17. Strubell, E., Ganesh, A. & McCallum, A. Energy and Policy Considerations for Deep Learning in \nNLP. ArXiv190602243 Cs (2019). \n18. L",
+    "source": "2007.07610v5.pdf",
+    "page": 16,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p16_s95",
+    "text": "acoste, A., Luccioni, A., Schmidt, V. & Dandres, T. Quantifying the Carbon Emissions of \nMachine Learning. ArXiv191009700 Cs (2019). \n19. Henderson, P. et al. Towards the Systematic Reporting of the Energy and Carbon Footprints of \nMachine Learning. ArXiv200205651 Cs (2020). \n20. Wright, L. A., Kemp, S. & Williams, I. ‘Carbon footprinting’: towards a universally accepted \ndefinition. Carbon Manag. 2, 61–72 (2011). \n21. Hill, N. et al. 2020 Government greenhouse gas conversion factors for company",
+    "source": "2007.07610v5.pdf",
+    "page": 16,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p16_s96",
+    "text": "reporting: \nMethodology paper. Dep. Bus. Energy Ind. Strategy 128 (2020). \n22. Kyoto Protocol To The United Nations Framework Convention On Climate Change. (1997). \n23. Ritchie, H. & Roser, M. CO₂ and Greenhouse Gas Emissions. Our World Data (2020). \n24. Fourth Assessment Report — IPCC. https://www.ipcc.ch/assessment-report/ar4/. \n25. Geng, H. Data Center Handbook. (John Wiley & Sons, 2014). \n26. Karyakin, A. & Salem, K. An analysis of memory power consumption in database systems. in \nProceedin",
+    "source": "2007.07610v5.pdf",
+    "page": 16,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p16_s97",
+    "text": "gs of the 13th International Workshop on Data Management on New Hardware  - \nDAMON ’17 1–9 (ACM Press, 2017). doi:10.1145/3076113.3076117. \n27. Angelini, C., August 29, I. W. & 2014. Intel Core i7-5960X, -5930K And -5820K CPU Review: \nHaswell-E Rises. Tom’s Hardware https://www.tomshardware.com/uk/reviews/intel-core-i7-\n5960x-haswell-e-cpu,3918-13.html. \n28. Tomes, E. & Altiparmak, N. A Comparative Study of HDD and SSD RAIDs’ Impact on Server \nEnergy Consumption. in 2017 IEEE International Confe",
+    "source": "2007.07610v5.pdf",
+    "page": 16,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p16_s98",
+    "text": "rence on Cluster Computing (CLUSTER) \n625–626 (2017). doi:10.1109/CLUSTER.2017.103. \n29. Belady, C. L. & Malone, C. G. Metrics and an Infrastructure Model to Evaluate Data Center \nEfficiency. in 751–755 (American Society of Mechanical Engineers Digital Collection, 2010). \ndoi:10.1115/IPACK2007-33338. \n30. Avelar, V., Azevedo, D., French, A. & Power, E. N. PUE: a comprehensive examination of the \nmetric. White Pap. 49, (2012). \n31. Andy \nLawrence. \nIs \nPUE \nactually \ngoing \nUP? \nUptime \nInstitute",
+    "source": "2007.07610v5.pdf",
+    "page": 16,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p16_s99",
+    "text": "Blog \nhttps://journal.uptimeinstitute.com/is-pue-actually-going-up/ (2019). \n32. Efficiency \n– \nData \nCenters \n– \nGoogle. \nGoogle \nData \nCenters \nhttps://www.google.com/about/datacenters/efficiency/. \n33. Gao, J. Machine Learning Applications for Data Center Optimization. (2014). \n34. Tranberg, B. et al. Real-time carbon accounting method for the European electricity markets. \nEnergy Strategy Rev. 26, 100367 (2019). \n35. carbonfootprint.com \n- \nInternational \nElectricity \nFactors. \nhttps://www",
+    "source": "2007.07610v5.pdf",
+    "page": 16,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p16_s100",
+    "text": ".carbonfootprint.com/international_electricity_factors.html.",
+    "source": "2007.07610v5.pdf",
+    "page": 16,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p17_s101",
+    "text": "17 \n36. Helmers, E., Leitão, J., Tietge, U. & Butler, T. CO2-equivalent emissions from European \npassenger vehicles in the years 1995–2015 based on real-world use: Assessing the climate \nbenefit of the European “diesel boom”. Atmos. Environ. 198, 122–132 (2019). \n37. US EPA, O. Greenhouse Gas Emissions from a Typical Passenger Vehicle. US EPA \nhttps://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle \n(2016). \n38. Carbon Footprint Calculator. https://calculator.carbonf",
+    "source": "2007.07610v5.pdf",
+    "page": 17,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p17_s102",
+    "text": "ootprint.com/calculator.aspx?tab=3. \n39. Ritchie, \nH. \n& \nRoser, \nM. \nGreenhouse \ngas \nemissions. \nOur \nWorld \nin \nData \nhttps://ourworldindata.org/greenhouse-gas-emissions. \n40. Akbari, H. Shade trees reduce building energy use and CO2 emissions from power plants. \nEnviron. Pollut. 116, S119–S126 (2002). \n41. Emissions \n– \nGlobal \nEnergy \n& \nCO2 \nStatus \nReport \n2019 \n– \nAnalysis. \nIEA \nhttps://www.iea.org/reports/global-energy-co2-status-report-2019/emissions. \n42. Agostinelli, S. et al. Geant",
+    "source": "2007.07610v5.pdf",
+    "page": 17,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p17_s103",
+    "text": "4—a simulation toolkit. Nucl. Instrum. Methods Phys. Res. Sect. Accel. \nSpectrometers Detect. Assoc. Equip. 506, 250–303 (2003). \n43. Jan, S. et al. GATE - Geant4 Application for Tomographic Emission: a simulation toolkit for PET \nand SPECT. Phys. Med. Biol. 49, 4543–4561 (2004). \n44. Jan, S. et al. GATE V6: a major enhancement of the GATE simulation platform enabling \nmodelling of CT and radiotherapy. Phys. Med. Biol. 56, 881–901 (2011). \n45. Sarrut, D. et al. A review of the use and potential",
+    "source": "2007.07610v5.pdf",
+    "page": 17,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p17_s104",
+    "text": "of the GATE Monte Carlo simulation code for \nradiation therapy and dosimetry applications. Med. Phys. 41, 064301 (2014). \n46. Meylan, S. et al. Simulation of early DNA damage after the irradiation of a fibroblast cell nucleus \nusing Geant4-DNA. Sci. Rep. 7, (2017). \n47. Schweitzer, P. et al. Performance Evaluation of Multithreaded Geant4 Simulations Using an Intel \nXeon \nPhi \nCluster. \nScientific \nProgramming \nvol. \n2015 \ne980752 \nhttps://www.hindawi.com/journals/sp/2015/980752/ (2015). \n48. Apo",
+    "source": "2007.07610v5.pdf",
+    "page": 17,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p17_s105",
+    "text": "stolakis, J. et al. Validation and verification of Geant4 standard electromagnetic physics. J. \nPhys. Conf. Ser. 219, 032044 (2010). \n49. Geant4 \n- \nan \nObject-Oriented \nToolkit \nfor \nSimulation \nin \nHEP. \nGitLab \nhttps://gitlab.cern.ch/geant4/geant4/tree/edb408b5618b3b1cd3f40c5759aa5da4aa56bb7b/exa\nmples/extended/electromagnetic/TestEm5. \n50. Neumann, P. et al. Assessing the scales in numerical weather and climate predictions: will \nexascale be the rescue? Philos. Trans. R. Soc. Math. Phys. Eng",
+    "source": "2007.07610v5.pdf",
+    "page": 17,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p17_s106",
+    "text": ". Sci. 377, 20180148 (2019). \n51. Keeley, \nS. \nModelling \nand \nPrediction: \nIntegrated \nForecast \nSystem. \nECMWF \nhttps://www.ecmwf.int/en/research/modelling-and-prediction (2013). \n52. Zängl, G., Reinert, D., Rípodas, P. & Baldauf, M. The ICON (ICOsahedral Non-hydrostatic) \nmodelling framework of DWD and MPI-M: Description of the non-hydrostatic dynamical core. Q. \nJ. R. Meteorol. Soc. 141, 563–579 (2015). \n53. Wetter und Klima - Deutscher Wetterdienst - Numerical weather prediction models - IC",
+    "source": "2007.07610v5.pdf",
+    "page": 17,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p17_s107",
+    "text": "ON \n(Icosahedral \nNonhydrostatic) \nModel. \nhttps://www.dwd.de/EN/research/weatherforecasting/num_modelling/01_num_weather_predict\nion_modells/icon_description.html.",
+    "source": "2007.07610v5.pdf",
+    "page": 17,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p18_s108",
+    "text": "18 \n54. Baylis, S. Green computing. (2011) doi:10.21957/CEMUB9F8. \n55. Wetter und Klima - Deutscher Wetterdienst - Information technology - Data processing, DMRZ. \nhttps://www.dwd.de/EN/aboutus/it/functions/Teasergroup/dataprocessing.html?nn=24864. \n56. León, \nJ. \nA. \nP. \nProgress \nin \nusing \nsingle \nprecision \nin \nthe \nIFS. \nECMWF \nhttps://www.ecmwf.int/en/newsletter/157/meteorology/progress-using-single-precision-ifs \n(2018). \n57. Lentze, G. ECMWF signs contract with Atos for new supercomputer",
+    "source": "2007.07610v5.pdf",
+    "page": 18,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p18_s109",
+    "text": ". ECMWF \nhttps://www.ecmwf.int/en/about/media-centre/news/2020/ecmwf-signs-contract-atos-new-\nsupercomputer (2020). \n58. ECMWF. \nECMWF \nQ&A. \nhttps://www.ecmwf.int/sites/default/files/medialibrary/2019-\n02/Industry_day_-_QA.pdf. \n59. Devlin, J., Chang, M.-W., Lee, K. & Toutanova, K. BERT: Pre-training of Deep Bidirectional \nTransformers for Language Understanding. ArXiv181004805 Cs (2019). \n60. Beltagy, I., Lo, K. & Cohan, A. SciBERT: A Pretrained Language Model for Scientific Text. in \nProceedi",
+    "source": "2007.07610v5.pdf",
+    "page": 18,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p18_s110",
+    "text": "ngs of the 2019 Conference on Empirical Methods in Natural Language Processing and \nthe 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP) 3615–\n3620 (Association for Computational Linguistics, 2019). doi:10.18653/v1/D19-1371. \n61. Lee, J. et al. BioBERT: a pre-trained biomedical language representation model for biomedical \ntext mining. Bioinformatics 36, 1234–1240 (2020). \n62. NVIDIA \nAI. \nBERT \nMeets \nGPUs \n– \nFuture \nVision \n– \nMedium. \nhttps://web.archive.org/w",
+    "source": "2007.07610v5.pdf",
+    "page": 18,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p18_s111",
+    "text": "eb/20190521104957/https://medium.com/future-vision/bert-meets-\ngpus-403d3fbed848 (2019). \n63. Adiwardana, D. et al. Towards a Human-like Open-Domain Chatbot. ArXiv200109977 Cs Stat \n(2020). \n64. Teich, P. Tearing Apart Google’s TPU 3.0 AI Coprocessor. The Next Platform \nhttps://www.nextplatform.com/2018/05/10/tearing-apart-googles-tpu-3-0-ai-coprocessor/ \n(2018). \n65. Allen, M. R. et al. A solution to the misrepresentations of CO 2 -equivalent emissions of short-\nlived climate pollutants under a",
+    "source": "2007.07610v5.pdf",
+    "page": 18,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p18_s112",
+    "text": "mbitious mitigation. Npj Clim. Atmospheric Sci. 1, 1–8 (2018). \n66. Cutress, I. Why Intel Processors Draw More Power Than Expected: TDP and Turbo Explained. \nhttps://www.anandtech.com/show/13544/why-intel-processors-draw-more-power-than-\nexpected-tdp-turbo. \n67. SA.GOV.AU - SA’s electricity supply and market. https://www.sa.gov.au/topics/energy-and-\nenvironment/energy-supply/sas-electricity-supply-and-market. \n68. Zoie, R. C., Mihaela, R. D. & Alexandru, S. An analysis of the power usage effecti",
+    "source": "2007.07610v5.pdf",
+    "page": 18,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p18_s113",
+    "text": "veness metric \nin data centers. in 2017 5th International Symposium on Electrical and Electronics Engineering \n(ISEEE) 1–6 (2017). doi:10.1109/ISEEE.2017.8170650. \n69. Yuventi, J. & Mehdizadeh, R. A critical analysis of Power Usage Effectiveness and its use in \ncommunicating data center energy consumption. Energy Build. 64, 90–94 (2013). \n70. ISO/IEC 30134-2:2016(en), Information technology — Data centres — Key performance \nindicators — Part 2: Power usage effectiveness (PUE). https://www.iso.or",
+    "source": "2007.07610v5.pdf",
+    "page": 18,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p18_s114",
+    "text": "g/obp/ui/#iso:std:iso-\niec:30134:-2:ed-1:v1:en.",
+    "source": "2007.07610v5.pdf",
+    "page": 18,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p19_s115",
+    "text": "19 \n71. McCarthy, R. & Yang, C. Determining marginal electricity for near-term plug-in and fuel cell \nvehicle demands in California: Impacts on vehicle greenhouse gas emissions. J. Power Sources \n195, 2099–2109 (2010). \n72. Shehabi, A. et al. United States Data Center Energy Usage Report. (2016). \n73. Azure global infrastructure | Microsoft Azure. https://azure.microsoft.com/en-gb/global-\ninfrastructure/. \n74. carbonfootprint.com \n- \nCarbon \nOffset \nProjects. \nhttps://www.carbonfootprint.com/car",
+    "source": "2007.07610v5.pdf",
+    "page": 19,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p19_s116",
+    "text": "bonoffsetprojects.html. \n75. Project Map – ClimateCare. https://climatecare.org/project-map/. \n76. Michaelowa, Axel, Shishlov, Igor, Hoch, Stephan, Bofill, Patricio & Espelage, Aglaja. Overview \nand \ncomparison \nof \nexisting \ncarbon \ncrediting \nschemes. \nhttps://www.nefco.org/wp-\ncontent/uploads/2019/05/NICA-Crediting-Mechanisms-Final-February-2019.pdf (2019). \n77. Emissions \nTrading \n| \nUNFCCC. \nhttps://unfccc.int/process/the-kyoto-\nprotocol/mechanisms/emissions-trading. \n78. PAS 2060 Carbon Ne",
+    "source": "2007.07610v5.pdf",
+    "page": 19,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p19_s117",
+    "text": "utrality. https://www.bsigroup.com/en-GB/PAS-2060-Carbon-Neutrality/. \n79. United Nations. Transforming our world: the 2030 Agenda for Sustainable Development. \nhttps://www.un.org/ga/search/view_doc.asp?symbol=A/RES/70/1&Lang=E (2015). \n80. The Gold Standard. https://www.goldstandard.org/. \n81. Verra. Verra https://verra.org/. \n82. American Carbon Registry. https://americancarbonregistry.org/. \n \nAcknowledgements \nLL was supported by the University of Cambridge MRC DTP (MR/S502443/1). JG was sup",
+    "source": "2007.07610v5.pdf",
+    "page": 19,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p19_s118",
+    "text": "ported by \na La Trobe University Postgraduate Research Scholarship jointly funded by the Baker Heart and \nDiabetes Institute and a La Trobe University Full-Fee Research Scholarship. This work was \nsupported by core funding from: the UK Medical Research Council (MR/L003120/1), the British Heart \nFoundation (RG/13/13/30194; RG/18/13/33946) and the National Institute for Health Research \n[Cambridge Biomedical Research Centre at the Cambridge University Hospitals NHS Foundation \nTrust] [*]. This wor",
+    "source": "2007.07610v5.pdf",
+    "page": 19,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p19_s119",
+    "text": "k was also supported by Health Data Research UK, which is funded by the UK \nMedical Research Council, Engineering and Physical Sciences Research Council, Economic and \nSocial Research Council, Department of Health and Social Care (England), Chief Scientist Office of \nthe Scottish Government Health and Social Care Directorates, Health and Social Care Research \nand Development Division (Welsh Government), Public Health Agency (Northern Ireland), British \nHeart Foundation and Wellcome. MI was suppo",
+    "source": "2007.07610v5.pdf",
+    "page": 19,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p19_s120",
+    "text": "rted by the Munz Chair of Cardiovascular Prediction \nand Prevention. This study was supported by the Victorian Government’s Operational Infrastructure \nSupport (OIS) program.  \n*The views expressed are those of the authors and not necessarily those of the NHS, the NIHR or \nthe Department of Health and Social Care.",
+    "source": "2007.07610v5.pdf",
+    "page": 19,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p20_s121",
+    "text": "20 \nSupplementary Materials \n \n \n \nSupplementary Figure 1: Comparison of power draw (per core) between popular CPUs and \nmemory.",
+    "source": "2007.07610v5.pdf",
+    "page": 20,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p21_s122",
+    "text": "21 \n \nSupplementary Figure 2: Worldwide carbon intensity distribution by countries, curated from \nCarbon Footprint35. \nSupplementary Note 1 \nWe estimated the annual GHG emissions of data centres to be around 100 Mt CO2e using two \ndistinct approaches. First, using the total electricity demand of data centres, estimated to be around \n200 TWh1 (1% of global demand) and the world average carbon intensity (475 gCO2e/kWh41). \nEquation (3) (Methods) gives a total footprint of 95 x 106 tCO2e. Another e",
+    "source": "2007.07610v5.pdf",
+    "page": 21,
+    "heading": ""
+  },
+  {
+    "id": "2007.07610v5_p21_s123",
+    "text": "stimation is based on data \ncentres being responsible for 0.3% of global emissions1 (0.3% of 36 x 109 tCO2e23), which yields \n108 x 106 tCO2e.",
+    "source": "2007.07610v5.pdf",
+    "page": 21,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s0",
+    "text": "Chasing Carbon: The Elusive Environmental\nFootprint of Computing\nUdit Gupta1,2, Young Geun Kim3, Sylvia Lee2, Jordan Tse2,\nHsien-Hsin S. Lee2, Gu-Yeon Wei1, David Brooks1, Carole-Jean Wu2\n1Harvard University, 2Facebook Inc., 3Arizona State University\nugupta@g.harvard.edu\ncarolejeanwu@fb.com\nAbstract—Given recent algorithm, software, and hardware in-\nnovation, computing has enabled a plethora of new applications.\nAs computing becomes increasingly ubiquitous, however, so does\nits environmental imp",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s1",
+    "text": "act. This paper brings the issue to the\nattention of computer-systems researchers. Our analysis, built on\nindustry-reported characterization, quantiﬁes the environmental\neffects of computing in terms of carbon emissions. Broadly,\ncarbon emissions have two sources: operational energy consump-\ntion, and hardware manufacturing and infrastructure. Although\ncarbon emissions from the former are decreasing thanks to\nalgorithmic, software, and hardware innovations that boost\nperformance and power efﬁcie",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s2",
+    "text": "ncy, the overall carbon footprint\nof computer systems continues to grow. This work quantiﬁes the\ncarbon output of computer systems to show that most emissions\nrelated to modern mobile and data-center equipment come\nfrom hardware manufacturing and infrastructure. We therefore\noutline future directions for minimizing the environmental impact\nof computing systems.\nIndex Terms—Data center, mobile, energy, carbon footprint\nI. INTRODUCTION\nThe world has seen a dramatic advancement of informa-\ntion and",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s3",
+    "text": "communication technology (ICT). The rise in ICT\nhas resulting in a proliferation of consumer devices (e.g.,\nPCs, mobile phones, TVs, and home entertainment systems),\nnetworking technologies (e.g., wired networks and 3G/4G\nLTE), and data centers. Although ICT has enabled applica-\ntions including cryptocurrencies, artiﬁcial intelligence (AI), e-\ncommerce, online entertainment, social networking, and cloud\nstorage, it has incurred tremendous environmental impacts.\nFigure 1 shows that ICT is consum",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s4",
+    "text": "ing more and more\nelectricity worldwide. The data shows both optimistic (top)\nand expected (bottom) trends across mobile, networking, and\ndata-center energy consumption [1], [2]. On the basis of even\noptimistic estimates in 2015, ICT accounted for up to 5%\nof global energy demand [1], [2]. In fact, data centers alone\naccounted for 1% of this demand, eclipsing the total energy\nconsumption of many nations. By 2030, ICT is projected to\naccount for 7% of global energy demand. Anticipating the\nubiqui",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s5",
+    "text": "ty of computing, researchers must rethink how to design\nand build sustainable computer systems.\nGiven the growing energy demand of computing technology,\nsoftware and hardware researchers have invested heavily in\nmaximizing the energy efﬁciency of systems and workloads.\nOptimistic ICT energy projections\nExpected ICT energy projections\nNetworking\nConsumer device\nDatacenter\n7% of global electricity demand\n20% of global \nelectricity demand\nNetworking\nConsumer device\nDatacenter\nFig. 1. Projected grow",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s6",
+    "text": "th of global energy consumption by information and\ncomputing technology (ICT). On the basis of optimistic (top) and expected\n(bottom) estimates, ICT will by 2030 account for 7% and 20% of global\ndemand, respectively [1].\nFor instance, between the late twentieth and early twenty-ﬁrst\ncenturies, Moore’s Law has enabled fabrication of systems\nthat have billions of transistors and 1,000× higher energy\nefﬁciency [3]. For salient applications, such as AI [4]–[9],\nmolecular dynamics [10], video encodin",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s7",
+    "text": "g [11], and cryptogra-\nphy [12], systems now comprise specialized hardware acceler-\nators that provide orders-of-magnitude higher performance and\nenergy efﬁciency. Moreover, data centers have become more\nefﬁcient by consolidating equipment into large, warehouse-\nscale systems and by reducing cooling and facility overhead\nto improve power usage effectiveness (PUE) [13].\nThe aforementioned energy-efﬁciency improvement reduces\nthe operational energy consumption of computing equipment,\nin turn mitig",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s8",
+    "text": "ating environmental effects [14], [15]. In addition,\nusing renewable energy further reduces operational carbon\nemissions. Figure 2 (left) shows the energy consumption\n(black) and carbon footprint from purchased energy (red) for\nFacebook’s Prineville data center. Between 2013 and 2019, as\nthe facility expanded, the energy consumption monotonically\nincreased. On the other hand, the carbon emissions started\ndecreasing in 2017 [16]. By 2019, the data center’s operational\ncarbon output reached nearly",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p1_s9",
+    "text": "zero [16], a direct result of\npowering it with green, renewable energy such as wind and\narXiv:2011.02839v1  [cs.AR]  28 Oct 2020",
+    "source": "2011.02839v1.pdf",
+    "page": 1,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s10",
+    "text": "Facebook (2018) carbon footprint\nWithout renewables\nWith renewables\niPhone 3 \ncarbon footprint\niPhone 11\ncarbon footprint\nOpex\n(51%)\nOpex\n(14%)\nCapex\n(49%)\nCapex\n(86%)\nCapex\n(82%)\nOpex\n(18%)\nOpex\n(65%)\nCapex\n(35%)\nCarbon footprint of \npurchase energy\nEnergy\nFig. 2.\nCarbon footprint depends on more than just energy consumption\n(left). Although the energy consumption of Facebook’s Prineville data center\nincreased between 2013 and 2019, its operational carbon output decreased\nbecause of renewable-e",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s11",
+    "text": "nergy purchases. The carbon-emission breakdown has\nshifted from primarily opex-related activities to overwhelmingly capex-related\nactivities (right). The top two pie charts show the breakdown for the iPhone\n3 (2008) versus the iPhone 11 (2019); the bottom two show the breakdown\nfor Facebook’s data centers with and without renewable energy.\nsolar. The distinction between energy consumption and carbon\nfootprint highglights the need for computer systems to directly\nminimize directly optimize for en",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s12",
+    "text": "vironmental impact.\nGiven the advancements in system energy efﬁciency and the\nincreasing use of renewable energy, most carbon emissions\nnow come from infrastructure and the hardware. Similar to\ndividing data-center infrastructure-efﬁciency optimization into\nopex (recurring operations) and capex (one-time infrastructure\nand hardware), we must divide carbon emissions into opex-\nand capex-related activities. For the purposes of this work, we\ndeﬁne opex-related emissions as emissions from hardware u",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s13",
+    "text": "se\nand operational energy consumption; we deﬁne capex-related\nemissions as emissions from facility-infrastructure construc-\ntion and chip manufacturing (e.g., raw-material procurement,\nfabrication, packaging, and assembly. Figure 2 (top, right)\nshows that between 2009 (iPhone 3GS) and 2019 (iPhone\n11), most carbon emissions attributable to mobile devices\nshifted from opex related to capex related [17], [18]. Similarly,\nFigure 2 (bottom, right) shows that in 2018, after having con-\nverted its dat",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s14",
+    "text": "a centers to renewable energy, most of Facebook’s\nremaining emissions are capex related [16].\nIf left unchecked, we anticipate the gap between opex- and\ncapex-related carbon output will widen in coming years. As\nenergy efﬁciency rises along with the use of renewable energy,\nopex-related emissions will become a less signiﬁcant part\nof computing’s environmental impact. Increasing application\ndemand will exacerbate capex-related emissions, however. In\nless than two years, Facebook hardware devoted",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s15",
+    "text": "to AI training\nand inference has grown by 4× and 3.5×, respectively [19],\n[20]. Likewise, to support emerging applications (e.g., AI and\nAR/VR) on mobile devices, smartphones today have more\ntransistors and specialized circuits than their predecessors;\nlimited by dark silicon [21], the additional hardware exacer-\nbates capex-related carbon footprints. Addressing both opex-\nand capex-related emissions requires fundamentally rethinking\ndesigns across the entire computing stack.\nThis paper takes a",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s16",
+    "text": "data-driven approach to studying the car-\nbon breakdown of hardware life cycle—including manufactur-\ning, transport, use, and recycling—for consumer devices and\ndata-center systems. It lays the foundation for characterizing\nand creating more-sustainable designs. First, we present the\nstate of industry practice using the Greenhouse Gas (GHG)\nProtocol to quantify the environmental impact of industry\npartners and to study the carbon footprint of mobile and\ndata-center hardware (Section II). On the",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s17",
+    "text": "basis of publicly\navailable sustainability reports from AMD, Apple, Facebook,\nGoogle, Huawei, Intel, Microsoft, and TSMC, we show that\nthe hardware-manufacturing process, rather than system oper-\nation, is the primary source of carbon emissions (Section III\nand\nIV). Despite the growing use of renewable energy to\npower semiconductor manufacturing, hardware manufacturing\nand capex-related activities will continue to dominate the\ncarbon output (Section V). Finally, we outline future research\nand de",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s18",
+    "text": "sign directions across the computing stack that should\nenable the industry to realize environmentally sustainable\nsystems and to reduce the carbon footprint from technology\n(Section VI).\nThe important contributions of this work are:\n1) We show that given the considerable efforts over the past\ntwo decades to increase energy efﬁciency, the dominant\nfactor behind the overall carbon output of computing has\nshifted from operational activities to hardware manufactur-\ning and system infrastructure. Ove",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s19",
+    "text": "r the past decade, the\nfraction of life-cycle carbon emissions due to hardware\nmanufacturing increased from 49% for the iPhone 3GS to\n86% for the iPhone 11.\n2) Our smartphone-based measurement shows that efﬁciently\namortizing the manufacturing carbon footprint of a Google\nPixel 3 smartphone requires continuously running Mo-\nbileNet image-classiﬁcation inference for three years—\nbeyond the typical smartphone lifetime. This result high-\nlights the environmental impact of system manufacturing\nand m",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s20",
+    "text": "otivates leaner systems as well as longer system\nlifetimes where possible.\n3) We show that because an increasing fraction of warehouse-\nscale data centers employ renewable energy (e.g., solar and\nwind), data-center carbon output is also shifting from oper-\nation to hardware design/manufacturing and infrastructure\nconstruction. In 2019, for instance, capex- and supply-\nchain-related activities accounted for 23× more carbon\nemissions than opex-related activities at Facebook.\n4) We chart future pat",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s21",
+    "text": "hs for software and hardware re-\nsearchers to characterize and minimize computing tech-\nnology’s environmental impact. Sustainable computing will\nrequire interdisciplinary efforts across the computing stack.\nII. QUANTIFYING ENVIRONMENTAL IMPACT\nThe environmental impact of ICT is complex and mul-\ntifaceted. For instance, technology companies consider many\nenvironmental matters including consumption of energy, water,\nand materials such as aluminum, cobalt, copper, glass, gold,\ntin, lithium, zinc,",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p2_s22",
+    "text": "and plastic. In this paper we focus on a\nsingle important environmental issue: carbon emissions, which\nrepresents total greenhouse-gas (GHG) emissions.\n2",
+    "source": "2011.02839v1.pdf",
+    "page": 2,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s23",
+    "text": "Technology company\nScope 1\nScope 2\nScope 3\nChip manufacturer\nBurning PFCs, chemicals, gases\nEnergy for fabrication\nRaw materials, hardware use\nMobile-device vendor\nNatural gas, diesel\nEnergy for ofﬁces\nChip manufacturing, hardware use\nData-center operator\nNatural gas, diesel\nEnergy for data centers\nServer-hardware manufacturing, construction\nTABLE I\nIMPORTANT FEATURES OF SCOPE 1, SCOPE 2, AND SCOPE 3 EMISSIONS, FOLLOWING THE GREENHOUSE GAS (GHG) PROTOCOL, FOR SEMICONDUCTOR\nMANUFACTURERS, MOBILE-",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s24",
+    "text": "DEVICE VENDORS, AND DATA-CENTER OPERATORS.\nThis section details the state-of-the-art industrial practices\nfor quantifying carbon emissions. Our discussion presents\ncarbon-footprint-accounting methods that serve broadly across\ntechnology companies, including AMD, Apple, Facebook,\nGoogle, Huawei, Intel, Microsoft, and TSMC [16], [22]–\n[26]. First we review methods for analyzing organization-level\nemissions. Next, we analyze how to use the results of such\nanalyses across the technology supply chain",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s25",
+    "text": "to develop models\nfor individual computer systems, including data-center and\nmobile platforms. The remainder of the paper builds on these\nmethods to quantify the carbon output of computer systems.\nA. Industry-level carbon-emission analysis\nA common method for quantifying organization-level car-\nbon output is the Greenhouse Gas (GHG) Protocol [27],\nan accounting standard by which many companies report\ntheir carbon emissions. For example, AMD, Apple, Facebook,\nGoogle, Huawei, Intel, and Microsoft",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s26",
+    "text": "publish annual sustain-\nability reports using the GHG Protocol [27]. Our analysis\nbuilds on such publicly available reports. As Figure 3 shows,\nthe GHG Protocol categorizes emissions into three scopes:\nScope 1 (direct emissions), Scope 2 (indirect emissions from\npurchased energy), and Scope 3 (upstream and downstream\nsupply-chain emissions). We deﬁne each one in the context of\ntechnology companies, as follows.\nScope 1 emissions come from fuel combustion (e.g., diesel,\nnatural gas, and gasoline)",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s27",
+    "text": ", refrigerants in ofﬁces and data\ncenters, transportation, and the use of chemicals and gases\nin semiconductor manufacturing. Although Scope 1 accounts\nfor a small fraction of emissions for mobile-device vendors\nand data-center operators, it comprises a large fraction for\nchip manufacturers. Overall, it accounts for over half the\noperational carbon output from Global Foundries, Intel, and\nTSMC [22], [23], [28]. Much of these emissions come from\nburning perﬂuorocarbons (PFCs), chemicals, and gase",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s28",
+    "text": "s. TSMC\nreports that nearly 30% of emissions from manufacturing 12-\ninch wafers are due to PFCs, chemicals, and gases [28]. In\nthis paper we show that chip manufacturing, as opposed to\nhardware use and energy consumption, accounts for most of\nthe carbon output attributable to hardware systems.\nScope 2 emissions come from purchased energy and heat\npowering semiconductor fabs, ofﬁces, and data-center op-\neration. They depend on two parameters: the energy that\noperations consume and the GHG output",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s29",
+    "text": "from generating\nthe consumed energy (in terms of carbon intensity—i.e.,\ngrams of CO2 emitted per kilowatt-hour of energy). Scope\n2 emissions are especially important in semiconductor fabs\nand data centers.\nOrganization \n(e.g., technology company)\nGHG emissions\nScope 3 Upstream\nCapital&Purchased goods\nEmployee commuting\nInfrastructure\nScope 3 Downstream\nScope 2\nPurchased energy\nTransportation and distribution\nUse of sold goods\nRecycling sold goods\nScope 1\nOﬃces and facilities\nRaw material combust",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s30",
+    "text": "ion\nFig. 3. Many organizations follow the Greenhouse Gas (GHG) Protocol to\nquantify their environmental impact. This protocol categorizes emissions into\nScope 1 (direct), Scope 2 (indirect), and Scope 3 (upstream and downstream\nsupply chain).\nSemiconductor companies need copious energy to manufac-\nture chips. Energy consumption, for instance, produces over\n63% of the emissions from manufacturing 12-inch wafers\nat TSMC [28]. And energy demand is expected to rise,\nwith next-generation manufacturin",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s31",
+    "text": "g in a 3nm fab predicted\nto consume up to 7.7 billion kilowatt-hours annually [28],\n[29]. TSMC’s renewable-energy target will account for 20% of\nits fabs’ annual electricity consumption, reducing its average\ncarbon intensity. Despite these improvements, this work shows\nhardware manufacturing will constitute a large portion of\ncomputing’s carbon footprint.\nScope 2 emissions are also especially important for data\ncenters. The operational footprint of a data center has two\nparameters: the overall e",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s32",
+    "text": "nergy consumption from the many\nservers and the carbon intensity of that energy. Note that the\ncarbon intensity varies with energy source and grid efﬁciency.\nCompared with “brown” energy from coal or gas, “green”\nenergy from solar, wind, nuclear, or hydropower produces up\nto 30× fewer GHG emissions [30]–[32]. Scope 2 emissions\nfor a data center therefore depend on the geographic location\nand energy grid. In fact, warehouse-scale data centers are\npurchasing renewable energy (e.g., solar and wind)",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s33",
+    "text": "to reduce\nGHG emissions.\nScope 3 emissions come from all other activities, including\nthe full upstream and downstream supply chain. They often\ncomprise employee business travel, commuting, logistics, and\ncapital goods. For technology companies, however, a crucial\nand challenging aspect of carbon footprint analysis is account-\ning for the emissions from hardware bought and sold. Data\ncenters, for instance, may contain thousands of server-class\nCPUs whose production releases GHGs from semiconduct",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p3_s34",
+    "text": "or\nfabs. Constructing these facilities also produces GHG emis-\nsions. Similarly, mobile-device vendors must consider both\nthe GHGs from manufacturing hardware (upstream supply\nchain) and the use of that hardware (downstream supply\nchain). Accurate accounting of Scope 3 emissions requires in-\ndepth analysis of GHGs resulting from construction, hardware\n3",
+    "source": "2011.02839v1.pdf",
+    "page": 3,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s35",
+    "text": "Production\nProduct Transport\nProduct Use\nEnd-of-life\nPersonal \nComputing\nDatacenter\nProcure materials, \nintegrated circuits, \npackaging, assembly\nProcure materials, \nintegrated circuits, \ndatacenter construction, \npackaging, assembly\nTransport ﬁnal product \nto consumer\nTransport hardware and \nequipment to be \nassembled on site\nUtilization,\nHardware lifetime, \nbattery eﬃciency\nUtilization, \nhardware lifetime, \nPUE\nSome raw materials \nreused\nSome raw materials \nreused\nCapex\nCapex\nOpex\nCapex\nChip m",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s36",
+    "text": "anufacturer\nMobile Vendor\nDatacenter\nS1, S2\nS3\nS3-up\nS3-down\nS3-up\nS2\nFig. 4.\nThe hardware life cycle includes production, transport, use,\nand end-of-life processing. Opex-related (operational) carbon emissions are\nbased on use; capex-related emissions results are from aggregating produc-\ntion/manufacturing, transport, and end-of-life processing.\nmanufacturing, and the devices’ frequency of use as well\nas mixture of workloads. These characteristics must consider\nthe lifetime of systems; for exam",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s37",
+    "text": "ple, data centers typically\nmaintain server-class CPUs for three to four years [13].\nTable I summarizes the salient emissions from each cate-\ngory for chip manufacturers, mobile vendors, and data-center\noperators.\nB. System-level carbon-output analysis\nIn addition to industry- and organization-level analysis\nusing the GHG Protocol, carbon output can be computed for\nindividual hardware systems and components. Knowing the\ncarbon footprint of individual hardware systems (e.g., server-\nclass CPUs, m",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s38",
+    "text": "obile phones, wearable devices, and desktop\nPCs) not only enables consumers to understand personal\ncarbon impact but also enables designers to characterize\nand optimize their systems for environmental sustainability.\nTypically, evaluating the carbon footprint of an individual\nhardware system involves life-cycle analyses (LCAs) [33],\nincluding production/manufacturing, transport, use, and end-\nof-life processing, as Figure 4 shows.\nMobile and data-center devices integrate components and IP\nfrom v",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s39",
+    "text": "arious organizations. The design, testing, and manufac-\nture of individual components (e.g., CPUs, SoCs, DRAM, and\nHDD/SSD storage) spreads across tens of companies. Further-\nmore, mobile devices comprise displays, batteries, sensors, and\ncases that contribute to their carbon footprint. Similarly, data\ncenters comprise rack infrastructure, networking, and cooling\nsystems; their construction is yet another factor. Quantifying\nindividual systems requires quantifying GHG emissions across\nchip manuf",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s40",
+    "text": "acturers, mobile vendors, and data-center operators.\nFigure 4 ties the Scope 1 (S1), Scope 2 (S2), Scope 3 upstream\n(S3-up), and Scope 3 downstream (S3-down) of technology\ncompanies to hardware manufacturing and operational use.\nNote that although LCAs can help determine system-level\nemissions, they are lengthy and incur high effort to perform.\nComputer systems have four LCA phases:\n• Production: carbon emissions from procuring or extracting\nraw materials, manufacturing, assembly, and packaging.",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s41",
+    "text": "• Transport: carbon emissions from moving the hardware to\nits point of use, including consumers and data centers.\nIntegrated Circuit\nBoards & Flexes\nAluminum\nOther\niOS\nmacOS Active\nmacOS Idle\nOther\nProduct transport\nRecycling\nBusiness travel\nAssembly\nDisplays\nElectronics\nSteel\nManufacturing\nProduct Use\nFig. 5.\nApple’s carbon-emission breakdown. In aggregate, the hardware life\ncycle (i.e., manufacturing, transport, use, and recycling) comprises over 98%\nof Apple’s total emissions. Manufacturing",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s42",
+    "text": "accounts for 74% of total emissions,\nand hardware use accounts for 19%. Carbon output from manufacturing\nintegrated circuits (i.e., SoCs, DRAM, and NAND ﬂash memory) is higher\nthan that from hardware use.\n• Use: carbon emissions from the hardware’s operation, in-\ncluding static and dynamic power consumption, PUE over-\nhead in the data center, and battery-efﬁciency overhead in\nmobile platforms.\n• End-of-life: carbon emissions from end-of-life processing\nand recycling of hardware. Some materials,",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s43",
+    "text": "such as cobalt\nin mobile devices, are recyclable for use in future systems.\nFor this paper we chose accredited and publicly reported\nLCAs from various industry sources, including AMD, Apple,\nGoogle, Huawei, Intel, Microsoft, and TSMC, to analyze the\ncarbon output of computer systems.\nIII. ENVIRONMENTAL IMPACT OF PERSONAL COMPUTING\nUsing publicly reported carbon-emission data from in-\ndustry, this section studies the environmental impact of con-\nsumer (personal) computing devices. First, we chara",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s44",
+    "text": "cterize the\noverall carbon emissions of mobile-device developers, such\nas Apple, and ﬁnd that hardware manufacturing dominates\ntheir environmental impact. Next, we examine in detail various\nplatforms (e.g., mobile phones, wearable devices, personal as-\nsistants, tablets, laptops, and desktop PCs) as well as historical\ntrends. Our analysis considers more than 30 products from\nApple, Google, Huawei, and Microsoft. Finally, we conduct a\ncase study on tradeoffs between mobile performance, energy\nefﬁ",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s45",
+    "text": "ciency, and carbon emissions for an example AI inference\nworkload. The results demonstrate that software and hardware\nresearchers should revisit mobile design to build platforms that\nare more efﬁcient and environmentally sustainable.\nA. Overall breakdown of mobile vendors\nTakeaway 1: Hardware manufacture and use dominate the\ncarbon output of personal-computing companies (e.g., Apple).\nMore emissions come from designing and manufacturing in-\ntegrated circuits (e.g., SoCs, DRAM, and storage) than",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p4_s46",
+    "text": "from\nhardware use and mobile energy consumption.\nFigure 5 shows the breakdown of Apple’s annual carbon\nfootprint for 2019 [24]. It separates the company’s total\n4",
+    "source": "2011.02839v1.pdf",
+    "page": 4,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s47",
+    "text": "emissions—25 million metric tons of CO2—into manufac-\nturing (red), product use (green), product transport (blue),\ncorporate facilities (grey), and product recycling. Manufac-\nturing, which includes integrated circuits, boards and ﬂexes,\ndisplays, electronics, steel, and assembly, accounts for over\n74% of all emissions. By comparison, emissions from prod-\nuct use—energy consumption from applications running on\nhardware1—account for only 19% of Apple’s overall output.\nAmong the salient hardware-m",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s48",
+    "text": "anufacturing components are\nintegrated circuits, boards and ﬂexes, aluminum, electronics,\nsteel, and assembly. Integrated circuits, comprising roughly\n33% of Apple’s total carbon output, consist of CPUs, DRAMs,\nSoCs, and NAND ﬂash storage [24]. In fact, capex-related\ncarbon emissions from manufacturing integrated circuits alone\neclipse opex-related carbon emissions from device energy\nconsumption. Additional capacitors, resistors, transistors, and\ndiodes soldered to bare boards and ﬂexes constitu",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s49",
+    "text": "te “electron-\nics”; battery cells, plastic, and glass constitute “other.” The role\nof integrated circuits illustrates the potential impact computer-\narchitecture and circuit researchers can have on sustainable-\nhardware design.\nB. Personal-computing life-cycle analyses\nApple’s overall carbon footprint aggregates the emissions\nfrom all of its mobile phones, tablets, wearable devices, and\ndesktops. Here we detail the carbon footprint of each type.\nThe analysis includes devices from Apple, Google,",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s50",
+    "text": "Huawei,\nand Microsoft.\nTakeaway 2: The breakdown of carbon footprint between\nmanufacturing and use varies by consumer device. Manu-\nfacturing dominates emissions for battery-powered devices,\nwhereas operational energy consumption dominates emissions\nfrom always-connected devices.\nFigure 6 (top) shows LCAs for different battery-powered\ndevices (e.g., tablets, phones, wearables, and laptops) and\nalways connected devices (e.g., personal assistants, desktops,\nand game consoles). The analysis aggrega",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s51",
+    "text": "tes LCAs from Ap-\nple, Google, and Microsoft products released after 2017 [17],\n[34]–[60]. For devices with multiple models, such as the\niPhone 11, iPhone XR, and iPhone SE, we show one standard\ndeviation of manufacturing and operational-use breakdowns.\nFor all devices, we aggregate each one’s emissions across its\nlifetime, representing an average of three to four years for\nmobile phones, wearables, tablets, and desktops [24], [26].\nTo reduce the carbon footprints of personal-computing\ndevices,",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s52",
+    "text": "hardware and software designers must consider the\ncarbon impact of both hardware manufacturing (capex) and\nenergy consumption (opex). For instance, Figure 6 (top)\nshows that manufacturing (capex) accounts for roughly 75%\nof the emissions for battery-powered devices. Energy con-\nsumed (opex) by these devices accounts for approximately\n20% of emissions. By comparison, most emissions for al-\nways connected devices are from their energy consumption.\n1Apple reports GHG emissions from product use on t",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s53",
+    "text": "he basis of the amount\nof time device is in active operation and the geographically speciﬁc energy-\ngrid efﬁciency.\nGaming\nSurfaces\nPixel\nDevice\niPads\nPixel Go\niPhones\nPixels\nApple Watches\nMacBooks\nHomePod\niMacs\nMac Pro\nXboxes\nTablets\nPhone\nWearable\nLaptop\nSpeakers\nDesktop\nW/Display\nDesktop\nBattery operated\nAlways connected\nGoogle Homes\nMac mini\nFig. 6.\nBreakdown of carbon emissions for various Apple, Google, and\nMicrosoft personal-computing platforms. As the top chart shows, hardware\nmanufactur",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s54",
+    "text": "ing dominates the carbon output for battery-powered devices (e.g.,\nphones, wearables, and tables); most emissions for always connected devices\n(e.g., laptops, desktops, and game consoles) come from product use. The\nbottom chart shows the absolute carbon output of battery-powered and always\nconnected devices. Overall, carbon footprint (total, manufacturing, and use)\nis variable and scales with the platform.\nNonetheless, even for these devices, hardware manufacturing\naccounts for 40% of carbon out",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s55",
+    "text": "put from personal assistants\n(e.g., Google Home) and 50% from desktops.\nTakeaway 3: In addition to the carbon breakdown, the\ntotal output for device and hardware manufacturing varies\nby platform. The hardware-manufacturing footprint increases\nwith increasing hardware capability (e.g., ﬂops, memory band-\nwidth, and storage).\nFigure 6 (bottom) shows the absolute carbon emissions for\nmanufacturing ( ), operation (X), and the overall device total\n( ). Results are based on the average footprint for e",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s56",
+    "text": "ach device\ntype.\nAcross devices, the amount of total, manufacturing-related,\nand use-related emissions vary. For instance, always connected\ndevices typically involve more emissions than battery-powered\ndevices. To illustrate, the total and manufacturing footprint for\nan Apple MacBook laptop is typically 3× that of an iPhone.\nThe varying total and manufacturing levels illustrate that the\ncapex-related output depends on the platform design and scale\nrather than being a static overhead.\nTakeaway 4:",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p5_s57",
+    "text": "As energy efﬁciency improves and hardware\ncapability increases from one device generation to another,\na rising percentage of hardware life-cycle carbon emissions\n5",
+    "source": "2011.02839v1.pdf",
+    "page": 5,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s58",
+    "text": "iPhone\nApple Watch\niPad\n3GS\n4\n4S\n5S\n6S\n7\nXR\nSeries 1\nSeries 2\nSeries 3\nSeries 4\nSeries 5\nGen 2\nGen 3\nGen 5\nGen 6\nGen 7\nX\nFig. 7.\nCarbon emissions and breakdown of emissions across generations for\nApple iPhones, Watches, and iPads. Across all devices (top), the fraction from\nproduction and manufacturing increased from generation to generation. The\nabsolute carbon output ( ) for iPads decreased over time, while for iPhones\nand Watches it increased (bottom). The rising carbon emissions are largely",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s59",
+    "text": "due\nto a growing contribution from manufacturing. For iPhones, as carbon from\noperational use (X) decreased, the manufacturing contribution ( ) increased.\ncomes from manufacturing.\nFigure 7 (top) shows the carbon breakdown over several\ngenerations of battery-powered devices: iPhones (from 2008’s\n3GS to 2018’s XR), Apple Watches (2016’s Series 1 to 2019’s\nSeries 5), and iPads (2012’s Gen 2 to 2019’s Gen 7). In\nall three cases, the fraction of carbon emissions devoted to\nhardware manufacturing inc",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s60",
+    "text": "reased over time. For iPhones,\nmanufacturing accounts for 40% of emissions in the 3GS and\n75% in the XR; for Apple Watches, it accounts for 60% in\nSeries 1 and 75% in Series 5; and for iPads, 60% in Gen2 and\n75% in Gen 7.\nFigure 7 (bottom) shows the absolute carbon output across\ngenerations for the same devices. As performance and energy\nefﬁciency of both software and hardware have improved over\nthe past few years, the opex-related carbon output from energy\nconsumption (X) has decreased. Despite",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s61",
+    "text": "the energy-efﬁciency\nincreases over iPhone and Apple Watch generations, however,\ntotal carbon emissions ( ) grew steadily. The increasing ouputs\nowe to a rising contribution from manufacturing ( ) as hard-\nware provides more ﬂops, memory bandwidth, storage, appli-\ncation support, and sensors. The opposing energy-efﬁciency\nand carbon-emission trends underscore the inequality of these\ntwo factors. Reducing carbon output for the hardware life\ncycle requires design for lower manufacturing emissions",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s62",
+    "text": "or\nengagement with hardware suppliers.\niPhone 7\niPhone XR\niPhone 11\niPhone 11 Pro\nPixel 3a\niPhone 6s\nHonor 5C\nHonor 8Lite\niPhone X\nPareto-2017\nPareto-2019\nFig. 8.\nPerformance (MobileNet v1 inference throughput) versus carbon\nfootprint Pareto frontier by mobile-phone generation. (“A” represents Apple,\n“G” Google, and “H” Huawei.) The Pareto frontier shifted primarily to the\nright between 2017 (blue line) and 2019 (red line), highlighting the focus on\nincreasing system performance as opposed to d",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s63",
+    "text": "ecreasing carbon emissions.\nC. Performance and energy versus carbon footprint\nIn addition to the overall carbon emissions from manufac-\nturing and operational energy consumption, we also consider\nperformance, energy, and carbon footprint tradeoffs for an\nexample workload: mobile AI inference.\nTakeaway 5: From 2017 to 2019, software and hardware\noptimizations primarily focused on maximizing performance,\noverlooking the growth trend of carbon footprint.\nFigure 8 illustrates the tradeoff between pe",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s64",
+    "text": "rformance, mea-\nsured as MobileNet v1 throughput (i.e., inference images per\nsecond) [61], [62], and the manufacturing carbon footprint.\nThe analysis categorizes devices by their release year (color)\nand vendor (“G” for Google, “H” for Huawei, and “A” for\nApple) [17], [18], [34], [37], [51], [53], [54], [56], [63].\nFinally, we highlight two performance/carbon footprint Pareto\nfrontiers for devices made in 2017 and earlier (blue) and for\ndevices made in 2019 and earlier (red).\nThe Pareto frontier",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s65",
+    "text": "s illustrate a tradeoff between AI\nperformance\nand\ncarbon\nfootprint.\nAcross\nthe\n2019\nperformance/carbon-footprint frontier, the iPhone 11 Pro\nachieves a MobileNet v1 throughput of 75 images per second\nat a manufacturing output of 66 kg of CO2; in comparison,\nthe Pixel 3a achieves an inference throughput of 20 images\nper second with 45 kg of CO2. In addition to this tradeoff,\nthe Pareto frontier between 2017 and 2019 shifts to the right,\nprioritizing higher performance through more-sophisticated",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s66",
+    "text": "SoCs and specialized hardware. In fact, although the iPhone\nX (2017) achieved a throughput of 35 images per second at\n63 kg of CO2, the iPhone 11 (2019) doubled that performance\nat a slightly lower 60 kg of CO2. While greater performance\nis important to enabling new applications and improving the\nuser experience, moving the Pareto frontier down is also\nimportant—that is, to mitigate the environmental impact of\nemerging platforms and applications, it is crucial to design\nworkloads and systems wit",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p6_s67",
+    "text": "h similar performance but lower\nenvironmental impact.\nTakeaway 6:\nGiven the energy-efﬁciency improvements\nfrom software and hardware innovation over the last decade,\namortizing the manufacturing carbon output requires contin-\nuously operating mobile devices for three years—beyond their\n6",
+    "source": "2011.02839v1.pdf",
+    "page": 6,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s68",
+    "text": "ResNet50\nInception v3\nMobileNet v2\nMobileNet v3\nCPU GPU DSP\nCPU GPU DSP\nCPU GPU DSP\nCPU GPU DSP\n17x speedup \nalgorithm\n3.2x speedup\nHW\n30x algorithmic\nimprovement\n36x speedup\nalgorithm\n2x speedup\nHW\nFig. 9.\nEvaluating the improvement of inference throughput (top) and energy\nefﬁciency (bottom) for different convolutional-neural-network and hardware\ngenerations. Algorithmic and hardware advances have considerably increased\nthe performance and operational energy consumption.\ntypical lifetime.\nFigur",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s69",
+    "text": "e 9 illustrates the inference latency (top) and energy\n(bottom) of several well-known convolutional neural networks.\nResults are for a unit batch size and 224×224 images on\na Google Pixel 3 phone with a Qualcomm Snapdragon 845\nSoC [64]. We measured energy consumption on a Monsoon\npower monitor [65], [66]. As expected, algorithmic and hard-\nware innovation has improved both performance and energy\nefﬁciency. For instance, when running on a CPU, MobileNet\nv2 is 17× faster than Inception v3 [67]. Mo",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s70",
+    "text": "reover, it is\nan additional 3× faster when running on a DSP than on\na CPU. Similarly, algorithmic and hardware innovation has\nincreased energy efﬁciency by 36× and 2×, respectively. The\nperformance and energy optimizations have also affected AI\ncarbon footprint on mobile devices.\nCarbon emissions from hardware manufacturing can be\namortized by lengthening the hardware’s operating time. Here,\nwe deﬁne the starting point of this amortization when the\ncarbon output from operational use equals that",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s71",
+    "text": "from hardware\nmanufacturing (i.e., the ratio of opex emissions to capex\nemissions is 1). Figure 10 shows this breakeven in terms of\nthe number of inferences (top) and days of operation (bottom)\non a Google Pixel 3 phone. We converted our measured power\nconsumption (using a Monsoon power monitor [65]) to oper-\national carbon emissions by assuming the average US energy-\ngrid output: 380 g of CO2 per kilowatt-hour [14]. Finally,\nthe manufacturing carbon footprint considers the overhead of\nbuilding",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s72",
+    "text": "the SoC alone—assuming half the production carbon\nemissions are due to integrated circuits (see Figure 5).\nAlgorithmic and architectural innovation has boosted energy\nefﬁciency, lengthening the amortization time. For instance,\nFigure 10 (top) shows that to bring the carbon output from\nenergy consumption (opex) to parity with that from hardware\nmanufacturing (capex), ResNet-50 requires 200 million images\nand Inception v3 requires 150 million images when running\non a CPU [68], [69]. MobileNet v3 o",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s73",
+    "text": "n a CPU takes ﬁve\nbillion [67] images; the 25× increase owes to algorithmic\nResNet50\nInception v3\nMobileNet v2\nMobileNet v3\nCPU GPU DSP\nCPU GPU DSP\nCPU GPU DSP\nCPU GPU DSP\n1 year\n~3 years \nof operation\nFig. 10. Evaluating carbon footprint between manufacturing- and operational-\nrelated activities for Google Pixel 3 smartphone. Algorithmic AI and hard-\nware advances dramatically shifted carbon emissions toward manufacturing\noverhead. The top chart shows the number of inference images necessary fo",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s74",
+    "text": "r\noperational output to equal the integrated-circuit-manufacturing output. The\nbottom chart shows how many days of image processing is necessary for\noperational output to equal integrated-circuit-manufacturing output.\nadvances reducing mobile AI’s memory and compute re-\nquirements. In addition, hardware enhancements also reduce\noperational emissions. For example, running MobileNet v3 on\na DSP rather than a CPU reduces the operational footprint\nby 2×, requiring 10 billion images for operational-",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s75",
+    "text": "and\nhardware-manufacturing-related carbon emissions to balance.\nIn comparison, the ImageNet training set consists of 14 million\nimages [64].\nFurthermore, Figure 10 illustrates how many days of con-\ntinual AI inference are necessary for the operational carbon\nfootprint to equal the hardware-manufacturing footprint. Mo-\nbileNet v3 running on a CPU, for example, takes 350 days\nof continuous operation. DSPs increase the duration to nearly\n1,200 days due to 1.5× and 2.2× improvements in perfor-\nmance",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s76",
+    "text": "and power efﬁciency, respectively. By comparison, the\ndevice’s expected lifetime is three years (about 1,100 days).\nGenerally, given algorithmic and architectural enhancements,\namortizing carbon emissions from hardware manufacturing\nrequires performing AI inference beyond the expected lifetime\nof most mobile devices.\nIV. ENVIRONMENTAL IMPACT OF DATA CENTERS\nAs AI, autonomous driving, robotics, scientiﬁc computing,\nAR/VR, and other emerging applications become ubiquitous,\nconsidering the environ",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s77",
+    "text": "mental implications of both edge and\ndata-center systems becomes important. In this section we\nexplore the environmental impact of data centers. First we\nconsider the carbon-emission breakdown of Facebook and\nGoogle facilities using industry-reported GHG Protocol data.\nNext, we discuss the historical trends of data-center carbon\nemissions. Our discussion highlights the positive impact of\nrenewable energy on these emissions and the need for more-\ndetailed accounting and reporting. Finally, we pre",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p7_s78",
+    "text": "sent a case\nstudy of renewable energy’s effect on data-center footprint.\n7",
+    "source": "2011.02839v1.pdf",
+    "page": 7,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s79",
+    "text": "2014\n2015\n2016\n2017\n2018\n2019\n2013\n2014\n2015\n2016\n2017\n2018\nYear\nGoogle’s carbon footprint\nFacebook’s carbon footprint\nScope 2 Location\nScope 2 Location\nScope 3\nScope 3\nScope 2 \nMarket\nScope 2 Market\nScope 1\nScope 1\nChange in HW footprint \ndisclosure practice\nImpact of buying \nrenewable energy\nImpact of buying \nrenewable energy\nChange in HW footprint \ndisclosure practice\nFig. 11.\nCarbon footprint of Facebook and Google (two large data center\noperators). As data centers increasingly rely on renew",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s80",
+    "text": "able energy, carbon\nemissions originate more from Scope 3, or supply-chain emissions (e.g.,\nhardware manufacturing and construction).\nA. Breakdown of warehouse-scale data centers\nTakeaway\n7:\nFor\ndata-center\noperators\nand\ncloud\nproviders, most emissions are capex-related—for example,\nconstruction, infrastructure, and hardware manufacturing.\nFigure 11 illustrates the carbon footprint of Google (2013\nto 2018) and Facebook (2014 to 2019) [16], [26]. Following\nthe GHG Protocol, we split emissions int",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s81",
+    "text": "o Scope 1 (blue),\nScope 2 (green), and Scope 3 (red). Recall that Scope 1 (opex)\nemissions come from facility use of refrigerants, natural gas,\nand diesel; Scope 2 (opex) emissions come from purchased\nelectricity; and Scope 3 (capex) emissions come from the\nsupply chain, including employee travel, construction, and\nhardware manufacturing (see Section II for details).\nAnalyzing the most recent data, Scope 3 comprises the\nmajority of emissions for both Google and Facebook. In 2018,\nGoogle reported",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s82",
+    "text": "21× higher Scope 3 emissions than Scope\n2 emissions—that is, 14,000,000 metric tons of CO2versus\n684,000. In 2019, Facebook reported 23× higher Scope 3\nemissions than Scope 2 emissions—that is, 5,800,000 metric\ntons of CO2versus 252,000.\nRecall that Scope 3 emissions aggregate the entire supply\nchain; a large fraction of them are from data-center capex\noverhead such as construction and hardware manufacturing.\nFigure 12 illustrates Facebook’s breakdown of Scope 3 emis-\nsions in 2019. Here, const",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s83",
+    "text": "ruction and hardware manufacturing\n(capital goods) account for up to 48% of the company’s Scope\n3 emissions.\nSimilarly, we anticipate most of Google’s Scope 3 emissions\nare from construction and hardware manufacturing. Figure 11\nshows that between 2017 and 2018, the company reported a\n5× increase in that output. We attribute the large increase\nto the additional accounting and disclosure of hardware-\nmanufacturing emissions—during that time, data-center en-\nergy consumption only increased by 30%",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s84",
+    "text": "[26]. Given the ad-\nCapital goods (48%)\nPurchased goods\n (39%)\nHardware\nInfrastructure\nConstruction\nTravel (10%)\nOther (3%)\nFig. 12.\nBreakdown of Facebook’s 2019 Scope 3 carbon emissions. Capital\ngoods (e.g., hardware, infrastructure, and construction) account for up to 48%\nof the annual total.\nditional disclosure, the proportion of capex-related emissions\nincreases compared with opex-related emissions. Note that\nbecause industry disclosure practices are evolving, publicly\nreported Scope 3 carbo",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s85",
+    "text": "n output should be interpreted as a\nlower bound. The varying guidelines highlight the importance\nof better carbon accounting and reporting.\nB. Impact of renewable energy\nTo decrease operational carbon emissions, data centers are\nincreasingly employing renewable energy. Here we detail the\nimpact of renewable energy on overall emissions and the\nbreakdown between opex- and capex-related factors.\nTakeaway 8:\nAlthough overall data-center energy con-\nsumption has risen over the past ﬁve years, carbon",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s86",
+    "text": "emissions\nfrom operational energy consumption have fallen. The primary\nfactor contributing to the growing gap between data-center\nenergy consumption and carbon output is the use of renewable\nenergy.\nFigure 11 illustrates the carbon footprint of Google and\nFacebook over six years. Although the ﬁgure divides these\nemissions into Scope 1, Scope 2, and Scope 3, Scope\n2 comprises two types: location based and market based.\nLocation-based emissions assume the local electricity grid\nproduces the energy",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s87",
+    "text": "—often through a mix of brown (i.e.,\ncoal and gas) and green sources. Market-based emissions\nreﬂect energy that companies have purposefully chosen or\ncontracted—typically solar, hydroelectric, wind, and other\nrenewable sources. Around 2013, Facebook and Google be-\ngan procuring renewable energy to reduce operational carbon\nemissions. These purchases decreased their operational carbon\noutput even though their energy consumption continued to\nincrease. Thus, minimizing the emissions related to data",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s88",
+    "text": "-center\nworkloads and hardware must consider renewable energy and\nthe tradeoffs between opex- and capex-related factors.\nTakeaway 9: For hardware, the carbon footprint between\nhardware manufacturing and use depends on the energy\nsource. Powering hardware with renewable energy reduces\nemissions from operational energy consumption; consequently,\nhardware manufacturing begins to dominate the carbon foot-\nprint.\nFigure 13 illustrates the impact of renewable energy on\nopex- and capex-related emission",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p8_s89",
+    "text": "s on the basis of reported\ncarbon data from Intel (top) and AMD (bottom) [23], [25]. The\n8",
+    "source": "2011.02839v1.pdf",
+    "page": 8,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s90",
+    "text": "Source\nCarbon intensity\nEnergy-payback\n(g CO2/kWh)\ntime (months)\nCoal\n820\n2 [30]\nGas\n490\n1 [30]\nBiomass\n230\n∼12 [70]\nSolar\n41\n∼36 [31]\nGeothermal\n38\n72 [71]\nHydropower\n24\n∼12–36 [30], [72]\nNuclear\n12\n2 [30]\nWind\n11\n≤12 [32]\nTABLE II\nCARBON EFFICIENCY OF VARIOUS RENEWABLE-ENERGY SOURCES.\nGeographic\nCarbon intensity\nDominant\naverage\n(g CO2 / kWh)\nenergy source\nWorld\n301\n–\nIndia\n725\nCoal/gas\nAustralia\n597\nCoal\nTaiwan\n583\nCoal/gas\nSingapore\n495\nGas\nUnited States\n380\nCoal/gas\nEurope\n295\n–\nBrazil\n82\nW",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s91",
+    "text": "ind/hydropower\nIceland\n28\nHydropower\nTABLE III\nGLOBAL CARBON EFFICIENCY OF ENERGY PRODUCTION [14], [73], [74].\nformat mimics hardware life cycles. Carbon emissions from\ndevice use over a three-year lifetime appear in green; emission\nfrom hardware manufacturing appear in red. Although Intel\nand AMD both assume the average US energy-grid mix, we\nscaled the hardware-use emissions in accordance with variable\nenergy sources. Recall that warehouse-scale data centers often\nemploy solar, hydropower, win",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s92",
+    "text": "d, and other renewable-energy\nsources.\nThe use of renewable energy dramatically changes the\nbreakdown of carbon emissions across the hardware life cycle.\nFor the baseline, assuming the US energy grid, roughly 60%\nof Intel’s carbon emissions and 45% of AMD’s come from\nhardware use and energy consumption. With renewable energy,\nhowever, emissions from operational consumption decrease.\nThis decline is because renewable energy is orders of mag-\nnitude more efﬁcient in grams of CO2 emitted per kilowa",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s93",
+    "text": "tt-\nhour of energy generated, as Table II shows. Table III lists the\ncarbon intensity of energy production globally. The baseline\ncase assumes the US energy grid (301 g CO2 per kilowatt-\nhour); solar and wind emit 41 g and 11 g of CO2 per kilowatt-\nhour, respectively. Figure 13 shows that when using solar\nand wind, which frequently power data centers, over 80% of\nemissions come from hardware manufacturing.\nDesigning sustainable data centers should therefore consider\nthe role of renewable energy,",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s94",
+    "text": "the effect of efﬁciency increases\non opex-related emissions, and the effect of resource provi-\nsioning and leaner hardware on capex-related emissions.\nV. ENVIRONMENTAL IMPACT FROM MANUFACTURING\nSo far, our results show hardware manufacturing comprises\na large portion of emissions in both mobile and data-center\nsystems. In data centers, renewable energy is a signiﬁcant\nWorld Avg.\nCoal\nGas\nAmerica Avg\nBio Mass\nSolar\nGeothermal\nHydropower\nNuclear\nWind\nTravel\nHW Use\nHW Transport\nDirect Emission\nInd",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s95",
+    "text": "irect Emission\nRenewable energy\nRaw materials\nOther\nIncreasingly “green” energy sources\nBreakdown from Intel\nBreakdown from AMD\nIndirect Emission\nRaw materials &\nmanufacturing\nTravel\nHW Transport\nHW Use\nIncreasingly “green” energy sources\nFig. 13.\nReported carbon-footprint breakdown for Intel (top) and AMD\n(bottom) as renewable energy increasingly (from left to right) powers hardware\noperation. The use of renewable energy reduces carbon emissions dramati-\ncally; most of the remaining emissions a",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s96",
+    "text": "re from manufacturing.\ncontributor to the opex-related footprint. In this section, we\nconsider the carbon footprint of chip manufacturing and the\nimpact of powering fabs using renewable energy.\nTakeaway 10: Using renewable energy to power fabs will\nreduce the carbon emissions from hardware manufacturing.\nEven under optimistic renewable-energy projections, however,\nmanufacturing will continue to represent a large portion of\nhardware-life-cycle carbon footprints.\nFigure 14 shows the carbon breakdo",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s97",
+    "text": "wn for wafer manu-\nfacturing at TSMC [28]. The breakdown is normalized to the\nbaseline energy source. To model the impact of renewable\nenergy, we vary the carbon intensity of the energy consumed.\nAlthough the precise energy-grid efﬁciency is unknown, our\nanalysis considers a range of improvements, including the\nbest case: replacing coal with 100% wind energy, for a 70×\nimprovement (see Table II). Using greener energy directly\nreduces the fab’s carbon output from consumed energy (green).\nEven tho",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s98",
+    "text": "ugh using renewable energy can cut a fab’s\nhardware-manufacturing carbon emissions, minimizing life-\ncycle and hardware-manufacturing emissions will remain im-\nportant. As Figure 14 shows, a 64× boost in renewable energy\nreduces the overall carbon output by roughly 2.7×, an ambi-\ntious goal. By 2025, TSMC estimates renewable energy will\nproduce 20% of the electricity that drives forthcoming 3nm\nfabs [28]. Intel already uses renewable energy to meet much\nof its demand; only 9.7% of the energy con",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p9_s99",
+    "text": "sumed by Intel\nfabs comes from nonrenewable sources (see Figure 13). Recall\nthat roughly 75% of the carbon footprint for battery-powered\ndevices is from hardware manufacturing (see Section III), and\nopex is a small fraction for data centers. Even as fabs employ\nmore renewable energy to reduce their environmental impact,\n9",
+    "source": "2011.02839v1.pdf",
+    "page": 9,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s100",
+    "text": "1x\n2x\n4x\n8x\n16x\n32x\n64x\nChemicals & gases\nPFC & diﬀusive \nemissions\nWafers\nBulk gas\nOther\nEnergy\nBreakdown of TSMC wafer carbon footprint \nFig. 14.\nCarbon-emissions breakdown for TSMC wafer manufacturing. Re-\nnewable energy provides up to a 64× reduction in emissions from electricity,\nand overall emissions for wafers drops by 2.7×. Although the reduction will\nreduce the carbon output of manufacturing, consideration of capex-related\nemissions for mobile and data-center hardware will remain import",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s101",
+    "text": "ant.\nhardware manufacturing will remain an important aspect of\ndesigning sustainable computers and workloads.\nVI. ADDRESSING CARBON FOOTPRINT OF SYSTEMS\nOptimizing the environmental impact of mobile and data-\ncenter computing platforms requires addressing the carbon\nfootprint from operational energy consumption (opex) and\nhardware manufacturing (capex). Given its immediate impor-\ntance and scale, we must adopt vertically integrated research\nmethods to minimize the emissions associated with compu",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s102",
+    "text": "ting.\nFigure 15 illustrates some of the important research directions\nand their corresponding layers in the computing stack. This\nsection outlines future directions across the computing stack in\nlight of the state-of-the-art and prior work. We use AI training\nand inference as an example application, but the tradeoffs\nextend to other domains.\nApplications and algorithms. Application- and algorithm-\nlevel optimizations can reduce both opex- and capex-related\ncarbon emissions. As a motivating examp",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s103",
+    "text": "le, consider AI\ntraining. The parameters of the energy footprint for training\nAI models are threefold: the footprint of processing one\nexample (E), the data-set size (D), and the hyperparameter\nsearch (H) [15], [75]. Even though some data centers employ\nrenewable energy (see Section IV), researchers must still\nconsider the hardware’s carbon footprint.\nTable IV presents the compute, memory, and carbon foot-\nprint characteristics for two Apple Mac Pro desktops. Com-\npared with the ﬁrst conﬁguratio",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s104",
+    "text": "n, the second has dual AMD\nRadeon Vega GPUs, providing 4×, 8×, and 16× more ﬂops,\nmemory bandwidth, and capacity, respectively. It represents\na data-center-scale server [76], [77], yielding a 2.6× greater\nmanufacturing carbon footprint.\nReducing carbon emissions requires training on systems\nwith fewer resources. Given the faster–than–Moore’s Law\nAI improvement, novel methods to train models given lesser\ncompute and storage capabilities can directly reduce asso-\nciated carbon emissions (i.e., E,",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s105",
+    "text": "D). Similarly, reducing\nthe hyperparameter-search factor (H) reduces the necessary\nnumber of parallel training nodes and the AI-training carbon\nfootprint [75], [78]. Generally, algorithmic optimizations for\nscale-down systems will drastically cut emissions.\nParameter\nMac Pro 1\nMac Pro 2\nCPU (cores × threads)\n8×2\n28×2\nDRAM (GB)\n32\n1,536\nStorage (GB)\n256\n4,096\nGPU performance (teraﬂops)\n6.2\n28.4\nGPU-memory BW (GB/s)\n256\n2,048\nSystem TDP (W)\n310\n730\nManufacturing CO2 (kg)\n700\n1,900\nTABLE IV\nCOMPARI",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s106",
+    "text": "NG APPLE MAC PRO DESKTOPS. THE HIGH-PERFORMANCE\nCONFIGURATION—MORE CORES, MEMORY, STORAGE, GPU FLOPS, AND\nGPU MEMORY BANDWIDTH—HAS A 2.7× HIGHER\nMANUFACTURING-RELATED CO2 [79].\nRun-time systems. Run-time systems, including schedulers,\nload-balancing services, and operating systems, can reduce\nboth opex- and capex-related carbon footprints. Optimizing\nfor opex-related emissions, cloud providers use machine learn-\ning to improve the efﬁciency of data-center cooling infras-\ntructure [80]. Furthermo",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s107",
+    "text": "re, recent work proposes scheduling\nbatch-processing workloads during periods when renewable\nenergy is readily available [81]–[85]. Doing so decreases the\naverage carbon intensity (see Table II) of energy consumed by\ndata-center services.\nOptimizing for capex-related emissions requires reducing\nhardware resources. Recently proposed schedulers optimize\ninfrastructure efﬁciency in terms of total power consumption\nwhile balancing performance for latency-critical and batch-\nprocessing workloads [76]",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s108",
+    "text": ", [77], [86]–[88]. Others have pro-\nposed novel scheduler designs to enable energy-efﬁcient, col-\nlaborative cloud and edge execution [66], [89]. Our anal-\nysis enables future studies to co-optimize for tail-latency-,\nthroughput-, power-, and infrastructure-related carbon emis-\nsions.\nSystems. Systems researchers can guide overall mobile- and\ndata-center-scale system provisioning to directly reduce capex-\nrelated emissions. Recently, systems have scaled up and out to\nboost performance and power",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s109",
+    "text": "efﬁciency [90], [91]. Figure 8\nand Figure 9 show more-sophisticated hardware for improving\nmobile-AI performance and power efﬁciency; simultaneously,\nscale-up hardware increases manufacturing- and device-level\ncarbon emissions. Instead, as Table IV shows, scaling systems\ndown can reduce the environmental impact of hardware—\nassuming they still provide sufﬁcient performance.\nData centers often comprise heterogeneous platforms, with\ncustom hardware for important applications, to maximize\ninfrastru",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s110",
+    "text": "cture efﬁciency (e.g., performance and power). For in-\nstance, Facebook data centers have custom servers for AI infer-\nence and training [92]. Our work enables systems researchers\nto consider how heterogeneity can reduce carbon footprint\nby reducing overall hardware resources in the data center.\nBut researchers must balance the environmental beneﬁts with\nthe challenges of heterogeneity: programmability, resource\nmanagement, cross-ISA execution, and debugging [93].\nCompilers and programming langu",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p10_s111",
+    "text": "ages. Recent work\nhas proposed new programming languages to enable more-\nenergy-efﬁcient code [94]. Others propose compiler-level op-\ntimizations to increase the code’s energy efﬁciency [95]–[97].\n10",
+    "source": "2011.02839v1.pdf",
+    "page": 10,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s112",
+    "text": "Application/Algorithms\nRuntime systems\nSystems\nCompilers\nArchitecture\nCircuits\nScale down hardware\nReliability (longer lifetime)\nOperational energy minimization\nCarbon-aware load balancing\nSpecialized hardware\nDatacenter heterogeneity\nLower footprint circuit design\nScheduling workloads\nDevices & Manufacturing\nFig. 15. Reducing the carbon output of computer systems requires cross-layer\noptimization across the computing stack. The potential opportunities (right)\noverlap with multiple stack layers",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s113",
+    "text": "(left).\nAlthough optimizing nonfunctional properties, such as mini-\nmizing energy consumption through instruction-level energy\nannotation [98]–[100], can indirectly mitigate environmental\nimpact, future compiler and programming-language technolo-\ngies can optimize for CO2 emissions directly by applying our\nemission analysis.\nArchitecture. Over the past 20 years, computer-architecture\nresearchers and designers have devoted substantial effort to\nenergy-efﬁcient mobile and data-center systems. Thei",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s114",
+    "text": "r work\nincludes system-performance increases, power management\nand energy-efﬁciency optimization through dynamic voltage\nand frequency scaling (DVFS)\n[96], [97], [101]–[111], and\nspecialized hardware [4]–[9]. As Figure 9 and Figure 10\nshow, architectural improvements have considerably reduced\nthe operational carbon footprint of mobile AI inference.\nFuture architecture research can also minimize capex-related\ncarbon emissions. For instance, as Table IV shows, higher-\nperformance hardware incurs h",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s115",
+    "text": "igher manufacturing-related\ncarbon emissions. More generally, as billion-transistor devices\nexperience low utilization, systems must balance dark silicon\nwith manufacturing emissions [21]. Similarly, architectural\noptimizations can directly reduce CO2 output by judiciously\nprovisioning resources, scaling down hardware, and incorpo-\nrating specialized circuits.\nCircuits. In addition to architectural innovations, circuit\ndesigners have enabled high-performance and low-power hard-\nware through effo",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s116",
+    "text": "rts that include clock/power gating [112],\nDVFS [113], and circuit-level timing speculation [114]. These\nefforts indirectly minimize opex-related carbon emissions.\nFuture circuit research can also reduce capex-related carbon\nemissions. First, it may consider circuit-level resource provi-\nsioning to balance performance, area, energy efﬁciency, and\ncarbon footprint. Next, DRAM and NAND-ﬂash-memory re-\nsearch should investigate low-carbon technologies and higher\nreliability to lengthen hardware lif",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s117",
+    "text": "etimes. Finally, vertically\nintegrated research into specializing low-carbon circuits for\nsalient applications will also decrease capex-related emissions.\nFor example, in the case of AI, co-designing neural-network\nfault tolerance and compression for specialized circuits and\nmemories can allow hardware consolidation and, therefore,\nsmaller carbon footprints [4], [5], [7], [115], [116].\nSemiconductor\ndevices\nand\nmanufacturing. Finally,\ncapex emissions must be addressed through device modeling,\nch",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s118",
+    "text": "aracterization, design, and fab manufacturing. For instance,\nhardening a device’s reliability and endurance extends its\nlifetime, cutting capex-related carbon emissions. Moreover,\nresearch into sustainable manufacturing processes via novel\ndevices, yield enhancement, fabrication materials, renewable-\nenergy sources, and maximum operating efﬁciency will di-\nrectly reduce production overhead.\nVII. CONCLUSION AND FUTURE WORK\nAs computing technology becomes ubiquitous, so does its\nenvironmental impa",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s119",
+    "text": "ct. This work shows how developers and\nresearchers should approach the environmental consequences\nof computing, from mobile to data-center-scale systems. First,\nwe demonstrated that reducing energy consumption alone\nfails to reduce carbon emissions. Next, we described the\nindustry’s practice for quantifying the carbon output of or-\nganizations and individual systems. Finally, on the basis of\nour analysis, we characterized the carbon emissions of various\nhardware platforms. Our effort demonstrate",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s120",
+    "text": "s that over the last\ndecade, hardware manufacturing—as opposed to operational\nenergy consumption—has increasingly dominated the carbon\nfootprint of mobile systems. Similarly, as more data centers\nemploy renewable energy, the dominant source of their total\ncarbon footprint becomes hardware manufacturing.\nWe hope this work lays the foundation for future inves-\ntigation of environmentally sustainable systems. Designing,\nbuilding, and deploying such systems requires collective indus-\ntry/academic co",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s121",
+    "text": "llaboration. We conclude by outlining future\nsteps toward that goal.\nBetter accounting practices. Although many organizations\npublicly report their carbon emissions, improved accounting\n(e.g., broader participation as well as standardized accounting\nand disclosures) will provide further guidance on tackling\nsalient challenges in realizing environmentally sustainable\nsystems.\nCarbon footprint as a ﬁrst-order optimization target.\nResearchers and developers across the computing stack should\nconside",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s122",
+    "text": "r carbon footprint to be a ﬁrst-class design metric\nalongside increased workload and system characterization, and\nthey should incorporate optimizations for lower environmental\nimpact.\nBeyond carbon emissions. Although this work focuses\non carbon emissions, the environmental impact of computing\nsystems is multifaceted, spanning water consumption as well\nas use of other natural resources, including aluminum, cobalt,\ncopper, glass, gold, tin, lithium, zinc, and plastic.\nVIII. ACKNOWLEDGEMENTS\nWe wo",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p11_s123",
+    "text": "uld like to thank Urvi Parekh, Stephanie Savage, and\nJulia Rogers for their valuable insights and many discussions\non the environmental sustainability of technology companies.\nThe collaboration leads to the deeper understanding of the\n11",
+    "source": "2011.02839v1.pdf",
+    "page": 11,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s124",
+    "text": "challenges technology companies face in enabling environ-\nmentally sustainable operation presented in this work. We\nwould also like to thank Kim Hazelwood for supporting\nand encouraging this work. The support helped foster new\ninterdisciplinary collaborations on understanding and tackling\nthe environmental impact of computing.\nREFERENCES\n[1] A. S. Andrae and T. Edler, “On global electricity usage of communica-\ntion technology: trends to 2030,” Challenges, vol. 6, no. 1, pp. 117–157,\n2015.\n[2] N.",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s125",
+    "text": "Jones, “How to stop data centres from gobbling up the world’s\nelectricity,” Nature, vol. 561, no. 7722, pp. 163–167, 2018.\n[3] P. J. Denning and T. G. Lewis, “Exponential laws of computing\ngrowth,” Communications of the ACM, vol. 60, p. 54–65, Dec. 2016.\n[4] S. Han, X. Liu, H. Mao, J. Pu, A. Pedram, M. A. Horowitz, and W. J.\nDally, “EIE: Efﬁcient inference engine on compressed deep neural\nnetwork,” in Proceedings of the ACM/IEEE 43rd Annual International\nSymposium on Computer Architecture (ISCA",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s126",
+    "text": "), pp. 243–254, IEEE,\n2016.\n[5] Y.-H. Chen, T. Krishna, J. S. Emer, and V. Sze, “Eyeriss: An energy-\nefﬁcient reconﬁgurable accelerator for deep convolutional neural net-\nworks,” IEEE Journal of Solid-State Circuits (JSSC), vol. 52, no. 1,\npp. 127–138, 2017.\n[6] N. P. Jouppi, C. Young, N. Patil, D. Patterson, G. Agrawal, R. Bajwa,\nS. Bates, S. Bhatia, N. Boden, A. Borchers, et al., “In-datacenter\nperformance analysis of a tensor processing unit,” in Proceedings of\nthe ACM/IEEE 44th Annual Intern",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s127",
+    "text": "ational Symposium on Computer\nArchitecture (ISCA), pp. 1–12, IEEE, 2017.\n[7] B. Reagen, P. Whatmough, R. Adolf, S. Rama, H. Lee, S. K. Lee,\nJ. M. Hernández-Lobato, G.-Y. Wei, and D. Brooks, “Minerva: En-\nabling low-power, highly-accurate deep neural network accelerators,”\nin Proceedings of the ACM/IEEE 43rd Annual International Symposium\non Computer Architecture (ISCA), pp. 267–278, IEEE, 2016.\n[8] S. Zhang, Z. Du, L. Zhang, H. Lan, S. Liu, L. Li, Q. Guo, T. Chen, and\nY. Chen, “Cambricon-x: An a",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s128",
+    "text": "ccelerator for sparse neural networks,” in\nProceedings of the 49th Annual IEEE/ACM International Symposium\non Microarchitecture (MICRO), pp. 1–12, Oct 2016.\n[9] S. Zhang, Z. Du, L. Zhang, H. Lan, S. Liu, L. Li, Q. Guo, T. Chen, and\nY. Chen, “Cambricon-x: An accelerator for sparse neural networks,” in\nProceedings of the 49th Annual IEEE/ACM International Symposium\non Microarchitecture, p. 20, IEEE Press, 2016.\n[10] D. E. Shaw, M. M. Deneroff, R. O. Dror, J. S. Kuskin, R. H. Larson,\nJ. K. Salmon,",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s129",
+    "text": "C. Young, B. Batson, K. J. Bowers, J. C. Chao, et al.,\n“Anton, a special-purpose machine for molecular dynamics simulation,”\nCommunications of the ACM, vol. 51, no. 7, pp. 91–97, 2008.\n[11] R. Hameed, W. Qadeer, M. Wachs, O. Azizi, A. Solomatnikov, B. C.\nLee, S. Richardson, C. Kozyrakis, and M. Horowitz, “Understanding\nsources of inefﬁciency in general-purpose chips,” in Proceedings of\nthe 37th annual International Symposium on Computer Architecture\n(ISCA), pp. 37–47, 2010.\n[12] A. M. Caulﬁeld,",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s130",
+    "text": "E. S. Chung, A. Putnam, H. Angepat, J. Fowers,\nM. Haselman, S. Heil, M. Humphrey, P. Kaur, J.-Y. Kim, et al., “A\ncloud-scale acceleration architecture,” in 2016 49th Annual IEEE/ACM\nInternational Symposium on Microarchitecture (MICRO), pp. 1–13,\nIEEE, 2016.\n[13] L. A. Barroso and U. Hölzle, “The datacenter as a computer: An\nintroduction to the design of warehouse-scale machines,” Synthesis\nlectures on computer architecture, vol. 4, no. 1, pp. 1–108, 2009.\n[14] P. Henderson, J. Hu, J. Romoff, E.",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s131",
+    "text": "Brunskill, D. Jurafsky, and J. Pineau,\n“Towards the systematic reporting of the energy and carbon footprints\nof machine learning,” arXiv preprint arXiv:2002.05651, 2020.\n[15] E. Strubell, A. Ganesh, and A. McCallum, “Energy and policy con-\nsiderations for deep learning in nlp,” arXiv preprint arXiv:1906.02243,\n2019.\n[16] Facebook, “Facebook sustainability data 2019,” 2019.\n[17] Apple, “Product environmental report iphone 11,” 2019.\n[18] Apple, “iphone 3gs environmental report,” 2009.\n[19] J. Par",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s132",
+    "text": "k, M. Naumov, P. Basu, S. Deng, A. Kalaiah, D. Khudia, J. Law,\nP. Malani, A. Malevich, S. Nadathur, et al., “Deep learning inference\nin facebook data centers: Characterization, performance optimizations\nand hardware implications,” arXiv preprint arXiv:1811.09886, 2018.\n[20] M. Naumov, J. Kim, D. Mudigere, S. Sridharan, X. Wang, W. Zhao,\nS. Yilmaz, C. Kim, H. Yuen, M. Ozdal, et al., “Deep learning training\nin facebook data centers: Design of scale-up and scale-out systems,”\narXiv preprint arXiv:2",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s133",
+    "text": "003.09518, 2020.\n[21] H. Esmaeilzadeh, E. Blem, R. S. Amant, K. Sankaralingam, and\nD. Burger, “Dark silicon and the end of multicore scaling,” IEEE Micro,\nvol. 32, no. 3, pp. 122–134, 2012.\n[22] G. Foundries, “Global foundries corporate responsibility report,” 2019.\n[23] Intel, “Corporate responsibility at intel,” 2020.\n[24] Apple, “Apple environmental responsibility report,” 2019.\n[25] A. M. Devices, “Advanced micro devices (“amd”) corporate responsi-\nbility,” 2020.\n[26] Google, “Google environ",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s134",
+    "text": "mental report 2019,” 2020.\n[27] G. G. PROTOCOL, “The greenhouse gas protocol: A corporate ac-\ncounting and reporting standard.”\n[28] TSMC, “Tsmc corporate social responsibility report,” 2018.\n[29] J. Lee, “Tsmc’s 3nm fab passed the environmental impact assessment,”\n2018.\n[30] D. Weißbach, G. Ruprecht, A. Huke, K. Czerski, S. Gottlieb, and\nA. Hussein, “Energy intensities, erois (energy returned on invested),\nand energy payback times of electricity generating power plants,”\nEnergy, vol. 52, pp. 21",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s135",
+    "text": "0–221, 2013.\n[31] T. U. N. R. E. Laboratory, “Photovoltalics faqs,” 2004.\n[32] A. Bonou, A. Laurent, and S. I. Olsen, “Life cycle assessment of\nonshore and offshore wind energy-from theory to application,” Applied\nEnergy, vol. 180, pp. 327–337, 2016.\n[33] R. U. Ayres, “Life cycle analysis: A critique,” Resources, conservation\nand recycling, vol. 14, no. 3-4, pp. 199–223, 1995.\n[34] Apple, “Product environmental report iphone 11 pro,” 2019.\n[35] Apple, “Product environmental report iphone 11 pro",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s136",
+    "text": "max,” 2019.\n[36] Apple, “Product environmental report iphone se,” 2020.\n[37] Apple, “iphone xr environmental report,” 2018.\n[38] Apple, “Product environmental report ipad air,” 2019.\n[39] Apple, “Product environmental report ipad,” 2019.\n[40] Apple, “Product environmental report ipad mini,” 2019.\n[41] Apple, “Product environmental report ipad pro (11 inch),” 2020.\n[42] Apple, “Product environmental report ipad pro (12.9 inch),” 2020.\n[43] Apple, “Apple watch series 3 (gps+cellular) environmental",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s137",
+    "text": "report,”\n2017.\n[44] Apple, “Apple watch series 3 (gps) environmental report,” 2017.\n[45] Apple, “Apple watch series 5 environmental report,” 2019.\n[46] Apple, “Product environmental report 13-inch macbook air with retina\ndisplay,” 2020.\n[47] Apple, “Product environmental report 13-inch macbook pro,” 2020.\n[48] Apple, “Product environmental report 16-inch macbook pro,” 2019.\n[49] Apple, “Product environmental report mac mini,” 2018.\n[50] Apple, “Product environmental report mac pro,” 2019.\n[51]",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s138",
+    "text": "Google, “Google pixel 2 product environmental report,” 2017.\n[52] Google, “Google pixel 2xl product environmental report,” 2017.\n[53] Google, “Google pixel 3a product environmental report,” 2019.\n[54] Google, “Google pixel 3 xl product environmental report,” 2018.\n[55] Google, “Google pixel 3a xl product environmental report,” 2019.\n[56] Google, “Google pixel 3 product environmental report,” 2018.\n[57] Google, “Google home product environmental report,” 2016.\n[58] Google, “Google home hub produc",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s139",
+    "text": "t environmental report,” 2018.\n[59] Google, “Google home mini product environmental report,” 2017.\n[60] Google, “Google pixelbook go product environmental report,” 2019.\n[61] Geekbench, “Geekbench 5,” 2019.\n[62] A. G. Howard, M. Zhu, B. Chen, D. Kalenichenko, W. Wang,\nT. Weyand, M. Andreetto, and H. Adam, “Mobilenets: Efﬁcient convo-\nlutional neural networks for mobile vision applications,” arXiv preprint\narXiv:1704.04861, 2017.\n[63] Huawei, “Product environmental information,” 2020.\n[64] O. Rus",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s140",
+    "text": "sakovsky, J. Deng, H. Su, J. Krause, S. Satheesh, S. Ma,\nZ. Huang, A. Karpathy, A. Khosla, M. Bernstein, et al., “Imagenet large\nscale visual recognition challenge,” International Journal of Computer\nVision (IJCV), vol. 115, no. 3, pp. 211–252, 2015.\n[65] M. S. Inc., “High voltage power monitor,” 2020.\n[66] Y. G. Kim and C.-J. Wu, “Autoscale: Optimizing energy efﬁciency of\nend-to-end edge inference under stochastic variance,” 2020.\n[67] A. Howard, M. Sandler, G. Chu, L.-C. Chen, B. Chen, M. Tan,",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p12_s141",
+    "text": "W. Wang, Y. Zhu, R. Pang, V. Vasudevan, et al., “Searching for\nmobilenetv3,” in Proceedings of the IEEE International Conference\non Computer Vision (ICCV), pp. 1314–1324, 2019.\n12",
+    "source": "2011.02839v1.pdf",
+    "page": 12,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s142",
+    "text": "[68] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image\nrecognition,” in Proceedings of the IEEE conference on computer vision\nand pattern recognition (CVPR), pp. 770–778, 2016.\n[69] C. Szegedy, W. Liu, Y. Jia, P. Sermanet, S. Reed, D. Anguelov,\nD. Erhan, V. Vanhoucke, and A. Rabinovich, “Going deeper with\nconvolutions,” in Proceedings of the IEEE conference on computer\nvision and pattern recognition (CVPR), pp. 1–9, 2015.\n[70] K. Madsen and N. S. Bentsen, “Carbon debt paybac",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s143",
+    "text": "k time for a biomass\nﬁred chp plant—a case study from northern europe,” Energies, vol. 11,\nno. 4, p. 807, 2018.\n[71] K. Li, H. Bian, C. Liu, D. Zhang, and Y. Yang, “Comparison of\ngeothermal with solar and wind power generation systems,” Renewable\nand Sustainable Energy Reviews, vol. 42, pp. 1464–1474, 2015.\n[72] Varun, R. Prakash, and I. K. Bhat, “Life cycle energy and ghg analysis\nof hydroelectric power development in india,” International Journal of\nGreen Energy, vol. 7, no. 4, pp. 361–375, 20",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s144",
+    "text": "10.\n[73] “electricitymap,” 2020.\n[74] S. Bhawan and R. Puram, “Co2 baseline database for the indian power\nsector,” 2018.\n[75] R. Schwartz, J. Dodge, N. A. Smith, and O. Etzioni, “Green ai,” arXiv\npreprint arXiv:1907.10597, 2019.\n[76] U. Gupta, C.-J. Wu, X. Wang, M. Naumov, B. Reagen, D. Brooks,\nB. Cottel, K. Hazelwood, M. Hempstead, B. Jia, et al., “The archi-\ntectural implications of facebook’s dnn-based personalized recommen-\ndation,” in 2020 IEEE International Symposium on High Performance\nCo",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s145",
+    "text": "mputer Architecture (HPCA), pp. 488–501, IEEE, 2020.\n[77] U. Gupta, S. Hsia, V. Saraph, X. Wang, B. Reagen, G.-Y. Wei, H.-H. S.\nLee, D. Brooks, and C.-J. Wu, “Deeprecsys: A system for optimizing\nend-to-end at-scale neural recommendation inference,” arXiv preprint\narXiv:2001.02772, 2020.\n[78] D. Hernandez and T. B. Brown, “Measuring the algorithmic efﬁciency\nof neural networks,” arXiv preprint arXiv:2005.04305, 2020.\n[79] Apple, “Product environmental report: Mac pro,” 2019.\n[80] “DeepMind AI red",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s146",
+    "text": "uces google data centre cooling bill by 40%,” 2020.\n[81] A. Radovanovic, “Our data centers now work harder when the sun\nshines and wind blows,” 2020.\n[82] K. Le, R. Bianchini, T. D. Nguyen, O. Bilgir, and M. Martonosi,\n“Capping the brown energy consumption of internet services at low\ncost,” in International Conference on Green Computing, pp. 3–14,\nIEEE, 2010.\n[83] Z. Liu, Y. Chen, C. Bash, A. Wierman, D. Gmach, Z. Wang,\nM. Marwah, and C. Hyser, “Renewable and cooling aware workload\nmanagement fo",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s147",
+    "text": "r sustainable data centers,” in Proceedings of the 12th\nACM SIGMETRICS/PERFORMANCE Joint International Conference\non Measurement and Modeling of Computer Systems, SIGMETRICS\n’12, (New York, NY, USA), p. 175–186, Association for Computing\nMachinery, 2012.\n[84] C. Li, A. Qouneh, and T. Li, “Characterizing and analyzing renewable\nenergy driven data centers,” in Proceedings of the ACM SIGMETRICS\njoint international conference on Measurement and modeling of com-\nputer systems, pp. 131–132, 2011.\n[85]",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s148",
+    "text": "A. Gujarati, S. Elnikety, Y. He, K. S. McKinley, and B. B. Brandenburg,\n“Swayam: distributed autoscaling to meet slas of machine learning\ninference services with resource efﬁciency,” in Proceedings of the 18th\nACM/IFIP/USENIX Middleware Conference, pp. 109–120, 2017.\n[86] S. Kanev, K. Hazelwood, G.-Y. Wei, and D. Brooks, “Tradeoffs\nbetween power management and tail latency in warehouse-scale appli-\ncations,” in 2014 IEEE International Symposium on Workload Char-\nacterization (IISWC), pp. 31–40,",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s149",
+    "text": "IEEE, 2014.\n[87] Q. Wu, Q. Deng, L. Ganesh, C.-H. Hsu, Y. Jin, S. Kumar, B. Li,\nJ. Meza, and Y. J. Song, “Dynamo: facebook’s data center-wide power\nmanagement system,” ACM SIGARCH Computer Architecture News,\nvol. 44, no. 3, pp. 469–480, 2016.\n[88] A. Sriraman, A. Dhanotia, and T. F. Wenisch, “Softsku: optimizing\nserver architectures for microservice diversity@ scale,” in Proceedings\nof the 46th International Symposium on Computer Architecture (ISCA),\npp. 513–526, 2019.\n[89] Y. Kang, J. Hauswald",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s150",
+    "text": ", C. Gao, A. Rovinski, T. Mudge, J. Mars,\nand L. Tang, “Neurosurgeon: Collaborative intelligence between the\ncloud and mobile edge,” ACM SIGARCH Computer Architecture News,\nvol. 45, no. 1, pp. 615–629, 2017.\n[90] I. Magaki, M. Khazraee, L. V. Gutierrez, and M. B. Taylor, “Asic\nclouds: Specializing the datacenter,” in 2016 ACM/IEEE 43rd Annual\nInternational Symposium on Computer Architecture (ISCA), pp. 178–\n190, IEEE, 2016.\n[91] B. Grot, D. Hardy, P. Lotﬁ-Kamran, B. Falsaﬁ, C. Nicopoulos, and\nY.",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s151",
+    "text": "Sazeides, “Optimizing data-center tco with scale-out processors,”\nIEEE Micro, vol. 32, no. 5, pp. 52–63, 2012.\n[92] K. Hazelwood, S. Bird, D. Brooks, S. Chintala, U. Diril, D. Dzhul-\ngakov, M. Fawzy, B. Jia, Y. Jia, A. Kalro, et al., “Applied machine\nlearning at facebook: A datacenter infrastructure perspective,” in 2018\nIEEE International Symposium on High Performance Computer Archi-\ntecture (HPCA), pp. 620–629, IEEE, 2018.\n[93] C. Delimitrou, “The increasing heterogeneity of cloud hardware an",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s152",
+    "text": "d\nwhat it means for systems,” 2020.\n[94] A. Sampson, W. Dietl, E. Fortuna, D. Gnanapragasam, L. Ceze, and\nD. Grossman, “Enerj: Approximate data types for safe and general\nlow-power computation,” in Proceedings of the 32nd ACM SIGPLAN\nConference on Programming Language Design and Implementation,\nPLDI, (New York, NY, USA), p. 164–174, Association for Computing\nMachinery, 2011.\n[95] E. Schulte, J. Dorn, S. Harding, S. Forrest, and W. Weimer, “Post-\ncompiler software optimization for reducing energy",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s153",
+    "text": ",” in Proceedings\nof the 19th International Conference on Architectural Support for\nProgramming Languages and Operating Systems, ASPLOS, (New\nYork, NY, USA), p. 639–652, Association for Computing Machinery,\n2014.\n[96] Q. Wu, M. Martonosi, D. W. Clark, V. J. Reddi, D. Connors, Y. Wu,\nJ. Lee, and D. Brooks, “A dynamic compilation framework for con-\ntrolling microprocessor energy and performance,” in Proceedings of\nthe 38th Annual IEEE/ACM International Symposium on Microarchi-\ntecture, MICRO 38, (",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s154",
+    "text": "USA), p. 271–282, IEEE Computer Society, 2005.\n[97] Qiang Wu, M. Martonosi, D. W. Clark, V. J. Reddi, D. Connors,\nYoufeng Wu, Jin Lee, and D. Brooks, “Dynamic-compiler-driven\ncontrol for microprocessor energy and performance,” IEEE Micro,\nvol. 26, no. 1, pp. 119–129, 2006.\n[98] Y. S. Shao and D. Brooks, “Energy characterization and instruction-\nlevel energy model of intel’s xeon phi processor,” in Proceedings of the\n2013 International Symposium on Low Power Electronics and Design\n(ISLPED), 2013.",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s155",
+    "text": "[99] D. Pandiyan and C. J. Wu, “Quantifying the energy cost of data\nmovement for emerging smart phone workloads on mobile platforms,”\nin 2014 IEEE International Symposium on Workload Characterization\n(IISWC), 2014.\n[100] A. Arunkumar, E. Bolotin, D. Nellans, and C. Wu, “Understanding\nthe future of energy efﬁciency in multi-module gpus,” in 2019 IEEE\nInternational Symposium on High Performance Computer Architecture\n(HPCA), pp. 519–532, 2019.\n[101] D. Shingari, A. Arunkumar, B. Gaudette, S. Vrudh",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s156",
+    "text": "ula, and C. Wu,\n“Dora: Optimizing smartphone energy efﬁciency and web browser per-\nformance under interference,” in 2018 IEEE International Symposium\non Performance Analysis of Systems and Software (ISPASS), pp. 64–75,\n2018.\n[102] Y. Wang, Q. Xie, A. Ammari, and M. Pedram, “Deriving a near-optimal\npower management policy using model-free reinforcement learning and\nbayesian classiﬁcation,” in Proceedings of the 48th Design Automation\nConference, DAC, (New York, NY, USA), p. 41–46, Association for",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s157",
+    "text": "Computing Machinery, 2011.\n[103] Q. Qiu and M. Pedram, “Dynamic power management based on\ncontinuous-time markov decision processes,” in Proceedings of the 36th\nAnnual ACM/IEEE Design Automation Conference, DAC, (New York,\nNY, USA), p. 555–561, Association for Computing Machinery, 1999.\n[104] B. Gaudette, C.-J. Wu, and S. Vrudhula, “Optimizing user satisfaction\nof mobile workloads subject to various sources of uncertainties,” IEEE\nTransactions on Mobile Computing (TMC), vol. 18, no. 12, pp. 294",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s158",
+    "text": "1–\n2953, 2019.\n[105] B. Gaudette, C. Wu, and S. Vrudhula, “Improving smartphone user\nexperience by balancing performance and energy with probabilistic\nqos guarantee,” in 2016 IEEE International Symposium on High\nPerformance Computer Architecture (HPCA), pp. 52–63, 2016.\n[106] C. Isci, A. Buyuktosunoglu, C. Cher, P. Bose, and M. Martonosi,\n“An analysis of efﬁcient multi-core global power management poli-\ncies: Maximizing performance for a given power budget,” in 2006\n39th Annual IEEE/ACM Internat",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p13_s159",
+    "text": "ional Symposium on Microarchitecture\n(MICRO), pp. 347–358, 2006.\n[107] C. Isci, G. Contreras, and M. Martonosi, “Live, runtime phase mon-\nitoring and prediction on real systems with application to dynamic\n13",
+    "source": "2011.02839v1.pdf",
+    "page": 13,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p14_s160",
+    "text": "power management,” in 2006 39th Annual IEEE/ACM International\nSymposium on Microarchitecture (MICRO), pp. 359–370, 2006.\n[108] A. Buyuktosunoglu, S. Schuster, D. Brooks, P. Bose, P. W. Cook,\nand D. H. Albonesi, “An adaptive issue queue for reduced power at\nhigh performance,” in Proceedings of the First International Workshop\non Power-Aware Computer Systems-Revised Papers, PACS, (Berlin,\nHeidelberg), p. 25–39, Springer-Verlag, 2000.\n[109] V. Srinivasan, D. Brooks, M. Gschwind, P. Bose, V. Zyuban,",
+    "source": "2011.02839v1.pdf",
+    "page": 14,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p14_s161",
+    "text": "P. N.\nStrenski, and P. G. Emma, “Optimizing pipelines for power and\nperformance,” in 35th Annual IEEE/ACM International Symposium on\nMicroarchitecture, 2002. (MICRO). Proceedings., pp. 333–344, 2002.\n[110] K. K. Rangan, G.-Y. Wei, and D. Brooks, “Thread motion: Fine-\ngrained power management for multi-core systems,” in Proceedings of\nthe 36th Annual International Symposium on Computer Architecture,\nISCA, (New York, NY, USA), p. 302–313, Association for Computing\nMachinery, 2009.\n[111] R. Teodor",
+    "source": "2011.02839v1.pdf",
+    "page": 14,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p14_s162",
+    "text": "escu and J. Torrellas, “Variation-aware application scheduling\nand power management for chip multiprocessors,” in 2008 Interna-\ntional Symposium on Computer Architecture, pp. 363–374, 2008.\n[112] Z. Hu, A. Buyuktosunoglu, V. Srinivasan, V. Zyuban, H. Jacobson, and\nP. Bose, “Microarchitectural techniques for power gating of execution\nunits,” in Proceedings of the 2004 International Symposium on Low\nPower Electronics and Design (ISLPED), pp. 32–37, 2004.\n[113] W. Kim, M. S. Gupta, G.-Y. Wei, and D",
+    "source": "2011.02839v1.pdf",
+    "page": 14,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p14_s163",
+    "text": ". Brooks, “System level analysis\nof fast, per-core dvfs using on-chip switching regulators,” in 2008\nIEEE 14th International Symposium on High Performance Computer\nArchitecture (HPCA), pp. 123–134, IEEE, 2008.\n[114] D. Ernst, N. S. Kim, S. Das, S. Pant, R. Rao, T. Pham, C. Ziesler,\nD. Blaauw, T. Austin, K. Flautner, et al., “Razor: A low-power pipeline\nbased on circuit-level timing speculation,” in Proceedings. 36th Annual\nIEEE/ACM International Symposium on Microarchitecture, 2003 (MI-\nCRO)., p",
+    "source": "2011.02839v1.pdf",
+    "page": 14,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p14_s164",
+    "text": "p. 7–18, IEEE, 2003.\n[115] L. Pentecost, M. Donato, B. Reagen, U. Gupta, S. Ma, G.-Y. Wei, and\nD. Brooks, “Maxnvm: Maximizing dnn storage density and inference\nefﬁciency with sparse encoding and error mitigation,” in Proceedings\nof the 52nd Annual IEEE/ACM International Symposium on Microar-\nchitecture (MICRO), pp. 769–781, 2019.\n[116] U. Gupta, B. Reagen, L. Pentecost, M. Donato, T. Tambe, A. M. Rush,\nG.-Y. Wei, and D. Brooks, “Masr: A modular accelerator for sparse\nrnns,” in 2019 28th Internat",
+    "source": "2011.02839v1.pdf",
+    "page": 14,
+    "heading": ""
+  },
+  {
+    "id": "2011.02839v1_p14_s165",
+    "text": "ional Conference on Parallel Architectures\nand Compilation Techniques (PACT), pp. 1–14, IEEE, 2019.\n14",
+    "source": "2011.02839v1.pdf",
+    "page": 14,
+    "heading": ""
+  }
+]

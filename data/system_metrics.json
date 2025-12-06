@@ -1,0 +1,64 @@
+{
+  "timestamp": "2025-12-06 16:19:09",
+  "cpu": {
+    "usage_percent": 9.9,
+    "count": 12,
+    "freq_mhz": 1300.0
+  },
+  "ram": {
+    "used_GB": 6.56,
+    "total_GB": 7.69
+  },
+  "gpu": null,
+  "battery": {
+    "current": {
+      "percent": 100,
+      "charging": true,
+      "secs_left": -2
+    },
+    "history_24h": [
+      {
+        "timestamp": "2025-12-05T17:19:01",
+        "state": "Connected standby",
+        "source": "Battery",
+        "percent": 15
+      },
+      {
+        "timestamp": "2025-12-06T00:33:28",
+        "state": "Connected standby",
+        "source": "Battery",
+        "percent": 12
+      },
+      {
+        "timestamp": "2025-12-05T17:19:01",
+        "state": "Connected standby",
+        "source": "0:00:35",
+        "percent": 1
+      },
+      {
+        "timestamp": "2025-12-06T00:33:28",
+        "state": "Connected standby",
+        "source": "0:22:28",
+        "percent": 1
+      }
+    ]
+  },
+  "screen": {
+    "brightness_percent": 100
+  },
+  "heavy_processes": [
+    {
+      "pid": 4696,
+      "name": "chrome.exe",
+      "cpu_percent": 0.0,
+      "memory_percent": 7.518479303923489
+    }
+  ],
+  "network": {
+    "bytes_sent_MB": 719.8,
+    "bytes_recv_MB": 9438.93
+  },
+  "temp_fan": {
+    "error": "<x_wmi: Unexpected COM Error (-2147217394, 'OLE error 0x8004100e', None, None)>"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "timestamp": "2025-12-06 16:19:09",
+  "cpu": {
+    "usage_percent": 9.9,
+    "count": 12,
+    "freq_mhz": 1300.0,
+    "units": {
+      "usage_percent": "%",
+      "freq_mhz": "MHz"
+    }
+  },
+  "ram": {
+    "used_GB": 6.56,
+    "total_GB": 7.69,
+    "units": {
+      "used_GB": "GB",
+      "total_GB": "GB"
+    }
+  },
+  "gpu": {
+    "name": null,
+    "usage_percent": 0,
+    "memory_GB": 0
+  },
+  "battery": {
+    "current": {
+      "percent": 100,
+      "charging": true,
+      "secs_left": -2
+    },
+    "history_24h": [
+      {
+        "timestamp": "2025-12-05T17:19:01",
+        "state": "Connected standby",
+        "source": "Battery",
+        "percent": 15
+      },
+      {
+        "timestamp": "2025-12-06T00:33:28",
+        "state": "Connected standby",
+        "source": "Battery",
+        "percent": 12
+      },
+      {
+        "timestamp": "2025-12-05T17:19:01",
+        "state": "Connected standby",
+        "source": "0:00:35",
+        "percent": 1
+      },
+      {
+        "timestamp": "2025-12-06T00:33:28",
+        "state": "Connected standby",
+        "source": "0:22:28",
+        "percent": 1
+      }
+    ],
+    "units": {
+      "percent": "%",
+      "secs_left": "s"
+    }
+  },
+  "screen": {
+    "brightness_percent": 100,
+    "units": {
+      "brightness_percent": "%"
+    }
+  },
+  "heavy_processes": [
+    {
+      "pid": 4696,
+      "name": "chrome.exe",
+      "cpu_percent": 0.0,
+      "memory_percent": 7.518479303923489,
+      "units": {
+        "cpu_percent": "%",
+        "memory_percent": "%"
+      }
+    }
+  ],
+  "network": {
+    "bytes_sent_MB": 719.8,
+    "bytes_recv_MB": 9438.93,
+    "units": {
+      "bytes_sent_MB": "MB",
+      "bytes_recv_MB": "MB"
+    }
+  },
+  "temp_fan": {
+    "error": "<x_wmi: Unexpected COM Error (-2147217394, 'OLE error 0x8004100e', None, None)>"
+  },
+  "energy_meter": {
+    "timestamp": null,
+    "power_watts": 0,
+    "energy_Wh_per_min": 0.0
+  },
+  "timestamp_epoch": 1765034349.0,
+  "summary": {
+    "cpu_load_percent": 9.9,
+    "ram_usage_percent": 85.31,
+    "battery_percent": 100,
+    "network_MB": 10158.73
+  }
+}

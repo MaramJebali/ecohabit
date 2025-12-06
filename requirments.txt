@@ -1,0 +1,26 @@
+# System Metrics & Utilities
+psutil
+GPUtil
+wmi
+pywin32
+py-cpuinfo
+
+# Data Handling & Visualization
+pandas
+numpy
+matplotlib
+bs4
+scikit-learn
+docling
+gradio
+streamlit
+
+# Web / API
+fastapi
+uvicorn
+
+# AI / LLM / Vector Search
+langchain
+sentence-transformers
+faiss-cpu
+openai

@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2025-12-05 20:36:55",
+    "percent": 67,
+    "charging": true,
+    "secs_left": -2
+  },
+  {
+    "timestamp": "2025-12-05 20:47:16",
+    "percent": 76,
+    "charging": true,
+    "secs_left": -2
+  },
+  {
+    "timestamp": "2025-12-05 20:47:24",
+    "percent": 76,
+    "charging": true,
+    "secs_left": -2
+  }
+]
